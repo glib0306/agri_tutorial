@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorials · AgroRobot Academy</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="tutorials">
+  <header id="site-header"></header>
+  <div id="content"></div>
+
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="lessons-canvas" aria-labelledby="lessons-canvas-title">
+    <div class="offcanvas-header border-bottom">
+      <h2 class="offcanvas-title h6" id="lessons-canvas-title">Sections</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body lesson-list" id="lessons-canvas-body"></div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data-robots.js"></script>
+  <script src="js/data-images.js"></script>
+  <script src="js/data-template.js"></script>
+  <script src="js/bom.js"></script>
+  <script src="js/data-parts.js"></script>
+  <script src="js/design-engine.js"></script>
+  <script src="js/design-ui.js"></script>
+  <script src="js/tutorial-soil-analysis-rover.js"></script>
+  <script src="js/robot-modules.js"></script>
+  <script src="js/data-designs.js"></script>
+  <script src="js/data-builds.js"></script>
+  <script src="js/robot-generator.js"></script>
+  <script src="js/robot-docs.js"></script>
+  <script src="js/robot-sections.js"></script>
+  <script src="js/tutorial-outline.js"></script>
+  <script src="js/courses/glossary-communication.js"></script>
+  <script src="js/courses/glossary-electronics.js"></script>
+  <script src="js/courses/glossary-engineering.js"></script>
+  <script src="js/courses/glossary-robotics.js"></script>
+  <script src="js/data-explainers.js"></script>
+  <script src="js/data-agri.js"></script>
+  <script src="js/tutorial-learning.js"></script>
+  <script>
+    $(function () {
+      var esc = AR.esc;
+      var $content = $('#content');
+      var robot = AR.robotBySlug(AR.param('robot'));
+
+      /* ---------- Index: no robot selected ---------- */
+      if (!robot) {
+        var withContent = AR.robots.filter(function (r) { return AR.tutorials[r.slug]; });
+        var pilots = AR.robots.filter(function (r) { return r.pilot && !AR.tutorials[r.slug]; });
+        function row(r) {
+          var t = AR.tutorials[r.slug];
+          var n = t ? Object.keys(t.sections).length : 0;
+          var done = AR.progress.count(r.slug);
+          return '<a class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3" href="tutorial.html?robot=' + r.slug + '&s=01">' +
+            AR.deptIconHtml(r.dept) + '<span class="flex-grow-1"><span class="fw-semibold d-block">' + esc(r.title) + '</span>' +
+            '<span class="small text-secondary">' + (t ? n + ' of 22 sections drafted · rev ' + esc(t.revision) : 'Outline only: content not yet written') +
+            (done ? ' · you completed ' + done : '') + '</span></span>' + AR.badgeHtml(r) + '<i class="bi bi-chevron-right text-secondary"></i></a>';
+        }
+        $content.addClass('container ar-page').html(
+          '<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active">Tutorials</li></ol></nav>' +
+          '<h1>Tutorials</h1><p class="text-secondary" style="max-width:720px">Each tutorial follows the same 22-section engineering template. ' +
+          'The pilot is hand-written; the others are generated drafts built from each robot’s design. None has been built or reviewed yet. ' +
+            'Every section explains itself in plain words, defines its key terms, ends with self-check questions and links to the courses that teach the background.</p>' +
+          '<h2 class="h5 mt-4">In progress</h2><div class="list-group shadow-sm mb-4">' + withContent.map(row).join('') + '</div>' +
+          '<h2 class="h5">Next pilots</h2><div class="list-group shadow-sm mb-4">' + pilots.map(row).join('') + '</div>' +
+          '<p class="small text-secondary">Looking for another robot? Open it from the <a href="robots.html">Robot Directory</a>. Every robot has a tutorial outline.</p>');
+        return;
+      }
+
+      /* ---------- Reader ---------- */
+      var tpl = AR.tutorialTemplate;
+      var tut = AR.tutorials[robot.slug] || { revision: robot.revision, sections: {} };
+      var key = AR.param('s') || '01';
+      var idx = Math.max(0, tpl.findIndex(function (s) { return s.key === key; }));
+      var sec = tpl[idx];
+      key = sec.key;
+      document.title = sec.key + ' ' + sec.title + ' · ' + robot.title;
+
+      function link(s) {
+        return 'tutorial.html?robot=' + encodeURIComponent(robot.slug) + '&s=' + s.key;
+      }
+
+      function lessonListHtml() {
+        return tpl.map(function (s) {
+          var has = !!tut.sections[s.key];
+          var cls = [s.key === key ? 'active' : '', AR.progress.isDone(robot.slug, s.key) ? 'done' : '', has ? '' : 'pending'].join(' ');
+          return '<a class="' + cls + '" href="' + link(s) + '"' + (s.key === key ? ' aria-current="page"' : '') + '>' +
+            '<span class="n">' + (AR.progress.isDone(robot.slug, s.key) ? '<i class="bi bi-check"></i>' : s.key) + '</span>' +
+            '<span>' + esc(s.title) + '</span>' + (has ? '' : '<span class="soon">outline</span>') + '</a>';
+        }).join('');
+      }
+
+      function progressHtml() {
+        var done = AR.progress.count(robot.slug);
+        var pct = Math.round(done / tpl.length * 100);
+        return '<div class="d-flex justify-content-between small mb-1"><span class="text-secondary">Progress</span><span class="fw-semibold">' + done + '/' + tpl.length + '</span></div>' +
+          '<div class="progress" role="progressbar" aria-label="Tutorial progress" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:' + pct + '%"></div></div>';
+      }
+
+      var entry = tut.sections[key];
+      var body;
+      if (!entry) {
+        body = AR.outlineSectionHtml(robot, sec);
+      } else {
+        var html = typeof entry.html === 'function' ? entry.html() : entry.html;
+        body = (entry.status === 'na' ? '<span class="pill plain mb-2">Not applicable: pending reviewer approval</span>' : '') + html;
+      }
+      if (AR.tutorialLearning) {
+        var TL = AR.tutorialLearning;
+        body = (key === '01' ? TL.guide(robot) : '') + TL.top(robot, key) + body + TL.bottom(robot, key);
+      }
+
+      var prev = tpl[idx - 1], next = tpl[idx + 1];
+      var isDone = AR.progress.isDone(robot.slug, key);
+
+      $content.html(
+        '<div class="ar-docs">' +
+        '<aside class="ar-sidebar" aria-label="Tutorial sections">' +
+        '<a class="small text-secondary text-decoration-none d-inline-block mb-2 ms-2" href="robot.html?slug=' + robot.slug + '"><i class="bi bi-arrow-left"></i> Robot overview</a>' +
+        '<div class="fw-bold ms-2 lh-sm">' + esc(robot.title) + '</div>' +
+        '<div class="ms-2 mb-3 mt-1"><span class="pill ' + robot.validation + '">' + AR.validationLabel[robot.validation] + '</span><span class="pill plain">rev ' + esc(tut.revision) + '</span></div>' +
+        '<div class="mx-2 mb-3" id="side-progress">' + progressHtml() + '</div>' +
+        '<div class="side-label">22 sections</div><nav class="lesson-list" id="lesson-list">' + lessonListHtml() + '</nav></aside>' +
+
+        '<main class="ar-main">' +
+        '<div class="d-lg-none mb-3"><button class="btn btn-light btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#lessons-canvas" aria-controls="lessons-canvas"><i class="bi bi-list"></i> Sections</button></div>' +
+        '<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="tutorial.html">Tutorials</a></li>' +
+        '<li class="breadcrumb-item"><a href="robot.html?slug=' + robot.slug + '">' + esc(robot.title) + '</a></li><li class="breadcrumb-item active">Section ' + key + '</li></ol></nav>' +
+        '<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">' +
+        '<h1 class="m-0"><span class="text-secondary fw-normal me-2">' + key + '</span>' + esc(sec.title) + '</h1>' +
+        '<div class="d-flex gap-2 no-print">' + AR.bookmarkBtnHtml(robot.slug) +
+        '<button class="btn btn-sm btn-light" type="button" onclick="window.print()" title="Print section"><i class="bi bi-printer"></i></button></div></div>' +
+        '<p class="small text-secondary mt-1 mb-3"><i class="bi bi-list-check"></i> Required content: ' + esc(sec.required) + '</p>' +
+        '<div class="nav-buttons d-flex justify-content-between no-print mb-2">' +
+        (prev ? '<a class="btn btn-light" href="' + link(prev) + '"><i class="bi bi-chevron-left"></i> Previous</a>' : '<span></span>') +
+        (next ? '<a class="btn btn-primary" href="' + link(next) + '">Next <i class="bi bi-chevron-right"></i></a>' : '') + '</div>' +
+        '<hr class="my-3">' +
+        '<article class="ar-article fade-up">' + body + '</article>' +
+        '<hr class="my-4">' +
+        (entry ? '<div class="panel d-flex flex-wrap gap-3 align-items-center justify-content-between no-print">' +
+        '<div><div class="fw-semibold">Finished this section?</div><div class="small text-secondary">Progress is stored only in this browser.</div></div>' +
+        '<button type="button" id="mark-done" class="btn ' + (isDone ? 'btn-soft' : 'btn-primary') + '"></button></div>'
+        : '<p class="small text-secondary no-print"><i class="bi bi-info-circle"></i> Outlines cannot be marked complete. Progress counts written sections only.</p>') +
+        '<div class="nav-buttons d-flex justify-content-between no-print mt-4">' +
+        (prev ? '<a class="btn btn-light" href="' + link(prev) + '"><i class="bi bi-chevron-left"></i> ' + esc(prev.title) + '</a>' : '<span></span>') +
+        (next ? '<a class="btn btn-primary" href="' + link(next) + '">' + esc(next.title) + ' <i class="bi bi-chevron-right"></i></a>' : '<a class="btn btn-primary" href="robot.html?slug=' + robot.slug + '">Finish <i class="bi bi-flag"></i></a>') + '</div>' +
+        '<p class="small text-secondary mt-3 mb-0"><i class="bi bi-keyboard"></i> Tip: use <kbd>←</kbd> <kbd>→</kbd> to move between sections.</p>' +
+        '</main></div>'
+      );
+      $('#lessons-canvas-body').html(lessonListHtml());
+      if (AR.design && AR.design.initWidgets) AR.design.initWidgets($content);
+      if (AR.initExplainers) AR.initExplainers($content);
+
+      function paintDone() {
+        var d = AR.progress.isDone(robot.slug, key);
+        $('#mark-done').toggleClass('btn-primary', !d).toggleClass('btn-soft', d)
+          .html(d ? '<i class="bi bi-check-circle-fill"></i> Completed (undo)' : '<i class="bi bi-check2"></i> Mark as complete');
+        $('#lesson-list, #lessons-canvas-body').html(lessonListHtml());
+        $('#side-progress').html(progressHtml());
+      }
+      paintDone();
+
+      $('#mark-done').on('click', function () {
+        var d = !AR.progress.isDone(robot.slug, key);
+        AR.progress.setDone(robot.slug, key, d);
+        paintDone();
+        AR.toast(d ? 'Section ' + key + ' completed' : 'Marked as not complete');
+      });
+
+      $(document).on('keydown', function (e) {
+        if ($(e.target).is('input, textarea, select') || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === 'ArrowRight' && next) location.href = link(next);
+        if (e.key === 'ArrowLeft' && prev) location.href = link(prev);
+      });
+
+      var $active = $('#lesson-list a.active');
+      if ($active.length) $active[0].scrollIntoView({ block: 'center' });
+      window.scrollTo(0, 0);
+    });
+  </script>
+</body>
+</html>

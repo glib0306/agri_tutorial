@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo &amp; data credits · AgroRobot Academy</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+  <header id="site-header"></header>
+
+  <main id="content" class="container ar-page" style="max-width:1040px">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item"><a href="about.html">About</a></li><li class="breadcrumb-item active">Credits</li></ol></nav>
+    <h1>Photo &amp; data credits</h1>
+    <p class="text-secondary" style="max-width:760px">Every photo on this site comes from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> under a free licence (CC0, public domain, CC BY or CC BY-SA). A copy is stored locally so the site works offline. Photos show <strong>real-world reference machines, crops, environments and components</strong>, not this site’s own designs, which have not been built yet.</p>
+
+    <div class="info"><p><strong>Re-using these photos:</strong> keep the author name and licence shown here. CC BY-SA photos must stay under the same licence if you modify them. The original-resolution files are on each Commons page.</p></div>
+
+    <div class="d-flex flex-wrap gap-2 align-items-center my-3">
+      <input type="search" id="q" class="form-control form-control-sm" style="max-width:280px" placeholder="Filter by author, licence, subject…">
+      <span class="small text-secondary ms-auto" id="count"></span>
+    </div>
+    <div class="list-group shadow-sm" id="list"></div>
+
+    <h2 class="h4 mt-5">Field sensor photos</h2>
+    <p class="small text-secondary">PNG files in <code>images/sensors/</code>, resized to 640 px. Each shows the type of instrument, not necessarily the named model.</p>
+    <div class="list-group shadow-sm" id="sensor-credits"></div>
+
+    <h2 class="h4 mt-5">Price data</h2>
+    <p class="text-secondary">Supplier quotes in the BOMs were read on 2026-12-14 from each supplier’s own product page or public product feed: Arduino Store (USA), Adafruit, Pololu and Bioenno Power. They are single-unit US list prices excluding tax and shipping. Items marked <em>Estimate</em> had no machine-readable supplier price. Product names belong to their respective owners. This site is not affiliated with any supplier.</p>
+
+    <h2 class="h4 mt-4">Software</h2>
+    <p class="text-secondary mb-0">Bootstrap 5.3.3, Bootstrap Icons 1.11.3 and jQuery 3.7.1, all MIT licence.</p>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data-robots.js"></script>
+  <script src="js/data-images.js"></script>
+  <script src="js/data-sensors.js"></script>
+  <script>
+    $(function () {
+      $('#sensor-credits').html((AR.fieldSensors || []).map(function (s) {
+        return '<div class="list-group-item d-flex gap-3 align-items-start"><img src="' + AR.esc(s.img) + '" alt="" width="96" height="72" style="object-fit:cover;border-radius:8px">' +
+          '<div class="small"><strong>' + AR.esc(s.name) + '</strong> · <code>' + AR.esc(s.img) + '</code><div>' + AR.esc(s.caption) + '</div><div class="text-secondary">' + AR.esc(s.credit.author) + ' · ' + AR.esc(s.credit.license) + ' · <a href="' + AR.esc(s.credit.url) + '" target="_blank" rel="noopener">source</a></div></div></div>';
+      }).join(''));
+    });
+  </script>
+  <script>
+    $(function () {
+      var esc = AR.esc;
+      var usedBy = {};
+      Object.keys(AR.images || {}).forEach(function (key) {
+        var parts = key.split(':');
+        var label = parts[0] === 'robot' ? (AR.robotBySlug(parts[1]) || {}).title : parts[0] === 'dept' ? 'Department ' + parts[1] : 'Component: ' + parts[1];
+        var src = AR.images[key].src;
+        (usedBy[src] = usedBy[src] || { img: AR.images[key], keys: [] }).keys.push({ key: key, label: label || key });
+      });
+      var items = Object.keys(usedBy).map(function (k) { return usedBy[k]; });
+
+      function render() {
+        var q = $.trim($('#q').val()).toLowerCase();
+        var list = items.filter(function (it) {
+          var hay = [it.img.title, it.img.author, it.img.license, it.img.caption].concat(it.keys.map(function (k) { return k.label; })).join(' ').toLowerCase();
+          return !q || hay.indexOf(q) !== -1;
+        });
+        $('#count').text(list.length + ' of ' + items.length + ' photos');
+        $('#list').html(list.map(function (it) {
+          var img = it.img;
+          return '<div class="list-group-item d-flex gap-3 align-items-start py-3">' +
+            '<img class="credit-thumb" src="' + esc(img.src) + '" alt="" loading="lazy">' +
+            '<div class="small flex-grow-1"><div class="fw-semibold text-body">' + esc(img.title) + '</div>' +
+            '<div class="text-secondary">' + esc(img.caption) + '</div>' +
+            '<div class="mt-1">' + AR.creditHtml(img) + '</div>' +
+            '<div class="mt-1 text-secondary">Used for: ' + it.keys.map(function (k) {
+              var slug = k.key.split(':')[1];
+              return k.key.indexOf('robot:') === 0 ? '<a href="robot.html?slug=' + encodeURIComponent(slug) + '">' + esc(k.label) + '</a>' : esc(k.label);
+            }).join(', ') + '</div></div></div>';
+        }).join('') || '<div class="empty">No photos match.</div>');
+      }
+      $('#q').on('input', render);
+      render();
+    });
+  </script>
+</body>
+</html>

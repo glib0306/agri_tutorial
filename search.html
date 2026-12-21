@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search · AgroRobot Academy</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="search">
+  <header id="site-header"></header>
+  <main id="content" class="container ar-page" style="max-width:960px">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active">Search</li></ol></nav>
+    <h1 class="mb-3">Search the whole site</h1>
+    <form class="hero-search mx-0 mb-3" action="search.html" method="get" role="search">
+      <label for="sq" class="visually-hidden">Search</label>
+      <input id="sq" name="q" type="search" placeholder="Robots, stages, departments, lessons, calculators…" autocomplete="off">
+      <button class="btn btn-primary px-4" type="submit"><i class="bi bi-search"></i> Search</button>
+    </form>
+    <p class="small text-secondary">All words must appear; use "quotes" for a phrase. Searches robots, farm stages, SAMEA departments and topics, lessons, glossary terms, diagrams, calculators, field sensors, biomass equipment and pages. Runs in this browser.</p>
+    <div id="kinds" class="d-flex flex-wrap gap-2 mb-3"></div>
+    <div id="results"><noscript>Search needs JavaScript.</noscript></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data-robots.js"></script>
+  <script src="js/data-template.js"></script>
+  <script src="js/data-sensors.js"></script>
+  <script src="js/data-explainers.js"></script>
+  <script src="js/data-agri.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/data-samea.js"></script>
+  <script src="js/data-biomass.js"></script>
+  <script src="js/data-bea.js"></script>
+  <script src="js/data-aca.js"></script>
+  <script src="js/data-aca-arch.js"></script>
+  <script src="js/data-aca-catalog.js"></script>
+  <script src="js/data-gsa.js"></script>
+  <script src="js/data-gsa-spec.js"></script>
+  <script src="js/data-gsa-projects.js"></script>
+  <script src="js/gsa-engineering.js"></script>
+  <script src="js/data-gsa-builds.js"></script>
+  <script src="js/gsa-lessons.js"></script>
+  <script src="js/data-ics-sad.js"></script>
+  <script src="js/data-ics.js"></script>
+  <script src="js/data-ics-projects.js"></script>
+  <script src="js/ics-engineering.js"></script>
+  <script src="js/data-ics-builds.js"></script>
+  <script src="js/data-sf-srs.js"></script>
+  <script src="js/data-sf.js"></script>
+  <script src="js/data-sf-projects.js"></script>
+  <script src="js/sf-engineering.js"></script>
+  <script src="js/data-sf-builds.js"></script>
+  <script src="js/sf-lessons.js"></script>
+  <script src="js/data-lia-srs.js"></script>
+  <script src="js/data-lia.js"></script>
+  <script src="js/data-lia-projects.js"></script>
+  <script src="js/lia-engineering.js"></script>
+  <script src="js/data-lia-builds.js"></script>
+  <script src="js/data-lia-lessons.js"></script>
+  <script src="js/lia-lessons.js"></script>
+  <script src="js/data-gha-srs.js"></script>
+  <script src="js/data-gha.js"></script>
+  <script src="js/data-gha-projects.js"></script>
+  <script src="js/gha-engineering.js"></script>
+  <script src="js/data-gha-builds.js"></script>
+  <script src="js/data-gha-lessons.js"></script>
+  <script src="js/gha-lessons.js"></script>
+  <script src="js/data-a3pis-srs.js"></script>
+  <script src="js/data-a3pis.js"></script>
+  <script src="js/data-a3pis-projects.js"></script>
+  <script src="js/a3pis-engineering.js"></script>
+  <script src="js/data-a3pis-builds.js"></script>
+  <script src="js/a3pis-lessons.js"></script>
+  <script src="js/data-icaa-srs.js"></script>
+  <script src="js/data-icaa.js"></script>
+  <script src="js/data-icaa-projects.js"></script>
+  <script src="js/icaa-engineering.js"></script>
+  <script src="js/data-icaa-builds.js"></script>
+  <script src="js/icaa-lessons.js"></script>
+  <script src="js/data-apgma-srs.js"></script>
+  <script src="js/data-apgma-c1.js"></script>
+  <script src="js/data-apgma-c2.js"></script>
+  <script src="js/data-apgma-c3.js"></script>
+  <script src="js/data-apgma-c4.js"></script>
+  <script src="js/data-apgma.js"></script>
+  <script src="js/data-apgma-projects.js"></script>
+  <script src="js/apgma-lessons.js"></script>
+  <script src="js/data-arstnr-srs.js"></script>
+  <script src="js/data-arstnr-c1.js"></script>
+  <script src="js/data-arstnr-c2.js"></script>
+  <script src="js/data-arstnr-c3.js"></script>
+  <script src="js/data-arstnr-c4.js"></script>
+  <script src="js/data-arstnr.js"></script>
+  <script src="js/data-arstnr-projects.js"></script>
+  <script src="js/arstnr-lessons.js"></script>
+  <script src="js/arstnr-ui.js"></script>
+  <script src="js/ics-lessons.js"></script>
+  <script src="js/courses/agriculture.js"></script>
+  <script src="js/courses/arduino.js"></script>
+  <script src="js/courses/bioenergy.js"></script>
+  <script src="js/courses/bluetooth-sensor.js"></script>
+  <script src="js/courses/communication.js"></script>
+  <script src="js/courses/electricity.js"></script>
+  <script src="js/courses/glossary-communication.js"></script>
+  <script src="js/courses/glossary-electronics.js"></script>
+  <script src="js/courses/glossary-engineering.js"></script>
+  <script src="js/courses/glossary-robotics.js"></script>
+  <script src="js/courses/mathematics.js"></script>
+  <script src="js/courses/mechanical.js"></script>
+  <script src="js/courses/projects.js"></script>
+  <script src="js/courses/web.js"></script>
+  <script src="js/learn-core.js"></script>
+  <script src="js/site-search.js"></script>
+  <script>
+    $(function () {
+      var q = AR.param('q') || '', K = AR.siteSearch.kinds, esc = AR.esc, filter = '';
+      $('#sq').val(q);
+      var res = AR.siteSearch(q);
+      function render() {
+        var list = res.filter(function (r) { return !filter || r.kind === filter; });
+        if (!q.trim()) { $('#results').html('<p class="text-secondary">Type a word, for example <a href="search.html?q=irrigation">irrigation</a>, <a href="search.html?q=torque">torque</a> or <a href="search.html?q=%22emergency+stop%22">"emergency stop"</a>.</p>'); return; }
+        if (!list.length) { $('#results').html('<div class="note">No results for <strong>' + esc(q) + '</strong>. Try fewer or shorter words.</div>'); return; }
+        $('#results').html('<p class="small text-secondary">' + list.length + ' result' + (list.length > 1 ? 's' : '') + '</p><div class="list-group">' + list.slice(0, 100).map(function (r) {
+          var h = AR.learn.highlight;
+          return '<a class="list-group-item list-group-item-action py-3" href="' + esc(r.url) + '"><div class="d-flex justify-content-between gap-2"><span class="fw-semibold">' + h(r.title, r.terms) + '</span><span class="pill plain small text-nowrap">' + esc(K[r.kind] || r.kind) + '</span></div>' +
+            '<div class="small text-secondary mt-1">' + h(r.snippet, r.terms) + '</div></a>';
+        }).join('') + '</div>' + (list.length > 100 ? '<p class="small text-secondary mt-2">Showing the first 100. Add a word to narrow the search.</p>' : ''));
+      }
+      var counts = {}; res.forEach(function (r) { counts[r.kind] = (counts[r.kind] || 0) + 1; });
+      if (res.length) $('#kinds').html('<button type="button" class="chip active" data-k="">All (' + res.length + ')</button>' + Object.keys(K).filter(function (k) { return counts[k]; }).map(function (k) { return '<button type="button" class="chip" data-k="' + k + '">' + esc(K[k]) + ' (' + counts[k] + ')</button>'; }).join(''));
+      $('#kinds').on('click', '[data-k]', function () { filter = $(this).attr('data-k'); $('#kinds .chip').removeClass('active'); $(this).addClass('active'); render(); });
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · AgroRobot Academy</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+  <header id="site-header"></header>
+
+  <main id="content" class="container ar-page" style="max-width:980px">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active">About</li></ol></nav>
+    <h1>About AgroRobot Academy</h1>
+    <p class="lead text-secondary">A practical learning platform for designing, simulating, building, programming, testing and maintaining agricultural robots. Engineering accuracy matters more here than attractive but unverified content.</p>
+
+    <h2 class="h4 mt-5">Validation status</h2>
+    <div class="row g-3">
+      <div class="col-md-4"><div class="panel h-100"><span class="pill concept">Concept</span><p class="small mt-2 mb-1">Proposal, not physically built.</p><p class="small text-secondary mb-0">Evidence: assumptions, proposed BOM, calculations, limitations.</p></div></div>
+      <div class="col-md-4"><div class="panel h-100"><span class="pill prototype">Prototype Verified</span><p class="small mt-2 mb-1">Built and tested in stated conditions.</p><p class="small text-secondary mb-0">Evidence: build photos, actual BOM, software version, procedure, measured results, reviewer.</p></div></div>
+      <div class="col-md-4"><div class="panel h-100"><span class="pill field">Field Validated</span><p class="small mt-2 mb-1">Tested in real agricultural conditions.</p><p class="small text-secondary mb-0">Evidence: field logs, conditions, reliability observations, limitations, safety review.</p></div></div>
+    </div>
+
+    <h2 class="h4 mt-5">Budget bands</h2>
+    <div class="table-wrap"><table><thead><tr><th>Band</th><th>Range</th><th>Typical projects</th></tr></thead><tbody>
+      <tr><td><span class="pill band-A">A</span></td><td>Below $150</td><td>Bench-top or stationary proof-of-concept, sensor nodes</td></tr>
+      <tr><td><span class="pill band-B">B</span></td><td>$150–$300</td><td>Small mobile prototype with basic sensors</td></tr>
+      <tr><td><span class="pill band-C">C</span></td><td>$300–$500</td><td>Rover with Raspberry Pi, camera, motor drivers and a modest tool</td></tr>
+      <tr><td><span class="pill band-D">D</span></td><td>Likely above $500</td><td>Manipulators, RTK positioning, weatherproof field machines</td></tr>
+    </tbody></table></div>
+    <p class="small text-secondary">Budget targets are screening goals, not quotations. Every tutorial publishes a dated BOM and states what is excluded (labour, shipping, tax, tools, field hardening, licences).</p>
+
+    <h2 class="h4 mt-5">Using it offline</h2>
+    <div class="accordion" id="faq">
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">How do I open the site?</button></h3>
+        <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body small">Double-click <code>index.html</code>. Everything (Bootstrap, jQuery, icons, content) is in the folder. No internet, server or install is needed. To share it on a LAN, any static web server can serve the folder.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">Where is my progress stored?</button></h3>
+        <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body small">In your browser's local storage on this computer. You can export or erase it on <a href="dashboard.html">My Learning</a>. A different browser or computer has its own separate progress.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">Which engineering tools are covered?</button></h3>
+        <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body small">SolidWorks, FreeCAD, Proteus, Altium Designer, KiCad, Gazebo / ROS 2, Arduino (PlatformIO) and Raspberry Pi (Python). This site organises tutorials and downloads; it does not replace those applications. Native proprietary files are published only where licences permit, and neutral exports (STEP, STL, DXF, Gerber, PDF) are provided.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">Is it safe to build these robots?</button></h3>
+        <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body small">Robots can cause injury, fire, chemical exposure or animal welfare problems. A design is not safe just because it compiles or simulates. Each tutorial has a safety and risk section; mobile robots need a physical emergency stop and safe behaviour on communication loss. Build Concept designs only with supervision and reviewed calculations.</div></div>
+      </div>
+    </div>
+
+    <h2 class="h4 mt-5">What a static site can and cannot do</h2>
+    <div class="row g-3">
+      <div class="col-md-6"><div class="panel h-100"><h3 class="h6"><i class="bi bi-check-circle text-success"></i> Works here, offline</h3><ul class="small mb-0">
+        <li>Courses, lessons, exercises with instant grading, notes, bookmarks, reading history and learning paths</li>
+        <li>Search with "phrases", subject and level filters and highlighted matches</li>
+        <li>Calculators with units, ranges and reference tests; lab records exported as CSV</li>
+        <li>A sandboxed playground for HTML, CSS and JavaScript (no network)</li>
+        <li>A serial monitor for an Arduino on USB (Chrome or Edge, off until you switch it on)</li>
+        <li>Completion records and data export (JSON and CSV), all stored in this browser</li>
+        <li>A local author workspace with draft → review → approved → published states</li></ul></div></div>
+      <div class="col-md-6"><div class="panel h-100"><h3 class="h6"><i class="bi bi-x-circle text-danger"></i> Needs a server, so not available</h3><ul class="small mb-0">
+        <li><strong>Accounts and roles.</strong> There is no login. Role-based access control cannot be enforced in a browser, so review statuses and reviewer names are self-declared.</li>
+        <li><strong>Shared progress.</strong> Each browser keeps its own data. Move it between computers by exporting it.</li>
+        <li><strong>Python, SQL or C++ code runners.</strong> These would need sandboxed server workers. Arduino and Raspberry Pi code on this site was compiled offline by the maintainer, and the build results are recorded in each tutorial.</li>
+        <li><strong>Verifiable certificates.</strong> Completion records cannot be checked by anyone else and are not accredited.</li>
+        <li><strong>Automatic content publishing.</strong> A maintainer adds exported lessons to the site’s files by hand.</li></ul></div></div>
+    </div>
+
+    <h2 class="h4 mt-5">Roadmap</h2>
+    <div class="list-group shadow-sm">
+      <div class="list-group-item d-flex gap-3"><i class="bi bi-check-circle-fill text-success mt-1"></i><div><strong>Phase 1 · Static foundation</strong><div class="small text-secondary">Catalogue of 50 robots, tutorial reader with the 22-section template, BOM calculator, local progress and bookmarks. Works offline.</div></div></div>
+      <div class="list-group-item d-flex gap-3"><i class="bi bi-circle-half text-success mt-1"></i><div><strong>Pilot curriculum</strong><div class="small text-secondary">Complete and review the five pilots: #01 Soil Analysis Rover (draft), #06 Seed Sowing, #11 Irrigation, #21 Crop Inspection, #36 Farm Transport.</div></div></div>
+      <div class="list-group-item d-flex gap-3"><i class="bi bi-check-circle-fill text-success mt-1"></i><div><strong>Engineering library and courses</strong><div class="small text-secondary">Component library with dated prices, motor-sizing design engine, generated designs for all 49 non-pilot robots (firmware compiled, Pi scripts syntax-checked), nine foundation courses, reference library, calculators, playground and lab records.</div></div></div>
+      <div class="list-group-item d-flex gap-3"><i class="bi bi-circle text-secondary mt-1"></i><div><strong>Multi-user LAN server (later)</strong><div class="small text-secondary">Accounts, review workflow, revisions and search on a local server, as described in the SRS.</div></div></div>
+    </div>
+
+    <h2 class="h4 mt-5">Real photos and real prices</h2>
+    <p class="text-secondary">Photos are freely licensed images from Wikimedia Commons, showing real reference machines, crops and components. They never show this site’s own designs, which haven’t been built yet. BOM prices are dated supplier quotes where available and marked estimates otherwise. See <a href="credits.html">photo &amp; data credits</a>.</p>
+
+    <p class="small text-secondary mt-5"><a href="tests.html"><i class="bi bi-bug"></i> Run the built-in unit tests</a> for the BOM maths, design engine, generated robots, exercise grading and calculators.</p>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data-robots.js"></script>
+</body>
+</html>

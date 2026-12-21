@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Author workspace · AgroRobot Academy</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="author">
+  <header id="site-header"></header>
+  <main id="content" class="container ar-page">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active">Author workspace</li></ol></nav>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+      <div><h1 class="mb-1">Author workspace</h1><p class="text-secondary mb-0">Draft new lessons in the course format, check them against the content rules, move them through review and export them for a maintainer to add to <code>js/courses/</code>.</p></div>
+      <div class="d-flex gap-2"><button class="btn btn-primary" id="au-new"><i class="bi bi-plus-lg"></i> New lesson</button><label class="btn btn-light mb-0"><i class="bi bi-upload"></i> Import JSON<input type="file" id="au-import" accept=".json,application/json" hidden></label></div>
+    </div>
+    <div class="warning small"><strong>What a static site cannot do.</strong> This workspace runs only in your browser. There is no server, so there are <strong>no user accounts and no enforced roles</strong>: anyone using this browser can change a status, and the reviewer name is self-declared. Drafts are not shared with other people until you export a file and send it. Publishing means a maintainer copies the exported lesson into the site’s files. Server features such as role-based access control, Python or SQL exercise runners and automatic Arduino builds would need a separate back end, which this project does not have.</div>
+    <div class="row g-4 mt-1">
+      <div class="col-lg-4"><div id="au-list"></div></div>
+      <div class="col-lg-8"><div id="au-edit"></div></div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/courses/agriculture.js"></script>
+  <script src="js/courses/arduino.js"></script>
+  <script src="js/courses/bioenergy.js"></script>
+  <script src="js/courses/bluetooth-sensor.js"></script>
+  <script src="js/courses/communication.js"></script>
+  <script src="js/courses/electricity.js"></script>
+  <script src="js/courses/glossary-communication.js"></script>
+  <script src="js/courses/glossary-electronics.js"></script>
+  <script src="js/courses/glossary-engineering.js"></script>
+  <script src="js/courses/glossary-robotics.js"></script>
+  <script src="js/courses/mathematics.js"></script>
+  <script src="js/courses/mechanical.js"></script>
+  <script src="js/courses/projects.js"></script>
+  <script src="js/courses/web.js"></script>
+  <script src="js/learn-core.js"></script>
+  <script src="js/author-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering tools · AgroRobot Academy</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="calculators">
+  <header id="site-header"></header>
+  <main id="content" class="container ar-page">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active">Engineering tools</li></ol></nav>
+    <h1 class="mb-1">Engineering tools</h1>
+    <p class="text-secondary">Calculators with units, allowed ranges and the working shown, a lab record you can export as CSV, and an optional serial monitor for an Arduino on USB. Everything runs in this browser.</p>
+    <div class="warning small">Calculators give <strong>educational estimates</strong>. Each one is versioned and checked against reference cases (see <a href="tests.html">Tests</a>), but a result is not a reviewed engineering design.</div>
+
+    <h2 class="h4 mt-4" id="calc">Calculators</h2>
+    <div class="row g-4">
+      <div class="col-lg-3"><nav class="lesson-list" id="calc-list" aria-label="Calculators"></nav></div>
+      <div class="col-lg-9"><div id="calc-panel"></div></div>
+    </div>
+
+    <h2 class="h4 mt-5" id="lab">Lab records</h2>
+    <p class="text-secondary small">Write down what you measured, when and with what. Records stay in this browser until you export or erase them.</p>
+    <form class="panel row g-2 align-items-end" id="lab-form">
+      <div class="col-md-3"><label class="form-label" for="lab-exp">Experiment</label><input class="form-control form-control-sm" id="lab-exp" maxlength="80" required placeholder="e.g. Battery runtime test"></div>
+      <div class="col-md-2"><label class="form-label" for="lab-q">Quantity</label><input class="form-control form-control-sm" id="lab-q" maxlength="60" required placeholder="e.g. Pack voltage"></div>
+      <div class="col-md-2"><label class="form-label" for="lab-v">Value</label><input class="form-control form-control-sm" id="lab-v" maxlength="30" required inputmode="decimal"></div>
+      <div class="col-md-1"><label class="form-label" for="lab-u">Unit</label><input class="form-control form-control-sm" id="lab-u" maxlength="15"></div>
+      <div class="col-md-3"><label class="form-label" for="lab-n">Instrument and notes</label><input class="form-control form-control-sm" id="lab-n" maxlength="200" placeholder="e.g. UNI-T UT61E, 20 °C"></div>
+      <div class="col-md-1"><button class="btn btn-sm btn-primary w-100">Add</button></div>
+    </form>
+    <div class="d-flex gap-2 my-2"><button class="btn btn-sm btn-light" id="lab-csv"><i class="bi bi-filetype-csv"></i> Export CSV</button><button class="btn btn-sm btn-light text-danger" id="lab-clear"><i class="bi bi-trash3"></i> Erase all</button></div>
+    <div id="lab-table"></div>
+
+    <h2 class="h4 mt-5" id="serial">Serial monitor</h2>
+    <div class="panel">
+      <p class="small mb-2">Reads text from an Arduino over USB using the browser’s Web Serial API (Chrome, Edge and other Chromium browsers on a desktop computer). It is <strong>off by default</strong>: the page can only open a port after you switch it on and pick the port yourself.</p>
+      <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" role="switch" id="ser-on"><label class="form-check-label" for="ser-on">Enable serial monitor for this visit</label></div>
+      <div id="ser-ui" hidden>
+        <div class="d-flex flex-wrap gap-2 align-items-end mb-2">
+          <div><label class="form-label" for="ser-baud">Baud rate</label><select class="form-select form-select-sm" id="ser-baud"><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option selected>115200</option></select></div>
+          <button class="btn btn-sm btn-primary" id="ser-connect"><i class="bi bi-plug"></i> Connect…</button>
+          <button class="btn btn-sm btn-light" id="ser-close" disabled>Disconnect</button>
+          <button class="btn btn-sm btn-light" id="ser-save">Save log</button>
+          <button class="btn btn-sm btn-light" id="ser-clr">Clear</button>
+          <span class="small text-secondary" id="ser-state" role="status">Not connected</span>
+        </div>
+        <div class="serial-log" id="ser-log" aria-live="off" tabindex="0"></div>
+        <form class="input-group input-group-sm mt-2" id="ser-send"><label class="visually-hidden" for="ser-line">Line to send</label><input class="form-control font-monospace" id="ser-line" placeholder="Command, e.g. ?  (sent with \n)" autocomplete="off" disabled><button class="btn btn-light" disabled id="ser-send-btn">Send</button></form>
+        <div class="small text-secondary mt-2">Safety: sending a drive command to a robot from here starts its motors. Keep the robot on a stand with wheels off the ground, and the e-stop in reach.</div>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data-parts.js"></script>
+  <script src="js/design-engine.js"></script>
+  <script src="js/learn-core.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/tools-ui.js"></script>
+</body>
+</html>

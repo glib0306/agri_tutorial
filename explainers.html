@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Illustrated explainers · AgroRobot Academy</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="explainers">
+  <header id="site-header"></header>
+  <main id="content" class="container ar-page"></main>
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/courses/glossary-communication.js"></script>
+  <script src="js/courses/glossary-electronics.js"></script>
+  <script src="js/courses/glossary-engineering.js"></script>
+  <script src="js/courses/glossary-robotics.js"></script>
+  <script src="js/data-explainers.js"></script>
+  <script>
+    $(function () {
+      var esc = AR.esc, G = AR.glossary || {};
+      var nav = AR.explainers.map(function (e) { return '<a class="chip" href="#ex-' + e.id + '">' + esc(e.title) + '</a>'; }).join('');
+      var body = AR.explainers.map(function (e) {
+        var terms = e.terms.filter(function (t) { return G[t]; }).map(function (t) { return '<span class="pill plain" title="' + esc(G[t].definition) + '">' + esc(G[t].term) + '</span>'; }).join('');
+        return AR.explainerHtml(e).replace('</h2>', '</h2><div class="mb-2">' + terms + '<span class="small text-secondary ms-1">Used in tutorial sections ' + e.sections.join(', ') + '</span></div>');
+      }).join('');
+      $('#content').html(
+        '<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item"><a href="learn.html">Learn</a></li><li class="breadcrumb-item active">Illustrated explainers</li></ol></nav>' +
+        '<h1>Illustrated explainers</h1><p class="text-secondary" style="max-width:760px">Ten ideas that come up again and again in the robot tutorials, each with a diagram. Some diagrams are interactive: press the buttons or move the slider. ' +
+        'They are schematic and not to scale; the values match the generated designs. Original drawings, CC BY 4.0.</p>' +
+        '<div class="d-flex flex-wrap gap-2 mb-4">' + nav + '</div><div style="max-width:900px">' + body + '</div>');
+      AR.initExplainers('#content');
+      if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+    });
+  </script>
+</body>
+</html>

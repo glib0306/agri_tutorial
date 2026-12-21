@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOM &amp; Cost Calculator · AgroRobot Academy</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="bom">
+  <header id="site-header"></header>
+
+  <main id="content" class="container-xxl ar-page">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item">Tools</li><li class="breadcrumb-item active">BOM calculator</li></ol></nav>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+      <div>
+        <h1 class="mb-1">BOM &amp; Cost Calculator</h1>
+        <p class="text-secondary mb-0" style="max-width:760px">Enter parts with quantity, unit price, price date and source. Totals are computed in whole cents (no floating-point rounding drift) and saved automatically in this browser.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <div class="dropdown">
+          <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-box-arrow-in-down"></i> Load preset</button>
+          <ul class="dropdown-menu dropdown-menu-end" id="presets"></ul>
+        </div>
+        <button class="btn btn-light" type="button" id="export-csv"><i class="bi bi-filetype-csv"></i> Export CSV</button>
+        <button class="btn btn-light text-danger" type="button" id="clear"><i class="bi bi-trash3"></i> New</button>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3" id="kpis"></div>
+    <div id="budget-alert"></div>
+
+    <div class="panel mb-3">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2"><h2 class="h6 m-0"><i class="bi bi-sliders"></i> Assumptions</h2>
+        <span class="small text-secondary ms-md-auto"><strong>How totals work:</strong> shipping = % of parts; tax = % of parts + shipping; contingency = % of everything above.</span></div>
+      <div class="row g-2">
+        <div class="col-6 col-md-4 col-lg-2"><label class="form-label" for="currency">Project currency</label>
+          <select class="form-select form-select-sm" id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>INR</option><option>KES</option><option>NGN</option><option>BRL</option><option>CNY</option></select></div>
+        <div class="col-6 col-md-4 col-lg-2"><label class="form-label" for="region">Region</label><input class="form-control form-control-sm" id="region" placeholder="e.g. US"></div>
+        <div class="col-4 col-md-4 col-lg-2"><label class="form-label" for="shippingPct">Shipping</label><div class="input-group input-group-sm"><input class="form-control" id="shippingPct" inputmode="decimal"><span class="input-group-text">%</span></div></div>
+        <div class="col-4 col-md-4 col-lg-2"><label class="form-label" for="taxPct">Tax</label><div class="input-group input-group-sm"><input class="form-control" id="taxPct" inputmode="decimal"><span class="input-group-text">%</span></div></div>
+        <div class="col-4 col-md-4 col-lg-2"><label class="form-label" for="contingencyPct">Contingency</label><div class="input-group input-group-sm"><input class="form-control" id="contingencyPct" inputmode="decimal"><span class="input-group-text">%</span></div></div>
+        <div class="col-12 col-md-4 col-lg-2"><label class="form-label" for="budget">Budget limit</label><div class="input-group input-group-sm"><span class="input-group-text" id="budget-cur">USD</span><input class="form-control" id="budget" inputmode="decimal" placeholder="e.g. 500"></div></div>
+      </div>
+      <p class="small text-secondary mt-2 mb-0" id="exclusions"></p>
+    </div>
+      <div class="panel p-0 overflow-hidden">
+        <div class="d-flex flex-wrap align-items-center gap-2 p-3 border-bottom">
+          <label for="bom-title" class="visually-hidden">BOM title</label>
+          <input id="bom-title" class="form-control fw-semibold border-0 px-1" style="max-width:480px;background:transparent" placeholder="Untitled BOM">
+          <div class="form-check form-switch ms-auto m-0"><input class="form-check-input" type="checkbox" id="incl-opt"><label class="form-check-label small" for="incl-opt">Include optional items</label></div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 bom-table small">
+            <thead class="table-light"><tr>
+              <th style="width:34px">#</th><th style="min-width:240px">Description</th><th style="min-width:110px">Part no.</th>
+              <th style="width:80px" class="r">Qty</th><th style="width:70px">Unit</th><th style="width:100px" class="r">Unit price</th>
+              <th style="width:70px">Cur.</th><th style="width:120px">Price date</th><th style="min-width:140px">Source</th>
+              <th style="width:56px" class="text-center">Opt.</th><th style="width:100px" class="r">Line total</th><th style="width:44px"></th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="p-3 border-top d-flex flex-wrap gap-2 align-items-center">
+          <button class="btn btn-soft btn-sm" type="button" id="add-row"><i class="bi bi-plus-lg"></i> Add item</button>
+          <span class="small text-secondary ms-auto" id="row-errors"></span>
+        </div>
+      </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data-robots.js"></script>
+  <script src="js/data-images.js"></script>
+  <script src="js/data-template.js"></script>
+  <script src="js/bom.js"></script>
+  <script src="js/data-parts.js"></script>
+  <script src="js/design-engine.js"></script>
+  <script src="js/tutorial-soil-analysis-rover.js"></script>
+  <script src="js/robot-modules.js"></script>
+  <script src="js/data-designs.js"></script>
+  <script src="js/data-builds.js"></script>
+  <script src="js/robot-generator.js"></script>
+  <script src="js/robot-docs.js"></script>
+  <script src="js/robot-sections.js"></script>
+  <script>
+    $(function () {
+      var esc = AR.esc;
+      var STORE_KEY = 'bom.current';
+      var doc;
+
+      function blankItem() {
+        return { description: '', partNumber: '', qty: '1', unit: 'pcs', unitPrice: '0.00', currency: doc ? doc.currency : 'USD', priceDate: '', source: '', alternative: '', optional: false };
+      }
+      function fromPreset(slug) {
+        var p = AR.boms[slug];
+        return { title: p.title, currency: p.currency, region: p.region, shippingPct: p.shippingPct, taxPct: p.taxPct,
+          contingencyPct: p.contingencyPct, budget: p.budget, includeOptional: false, exclusions: p.exclusions, preset: slug,
+          items: p.items.map(function (i) { return $.extend({}, i, { priceDate: i.priceDate || '' }); }) };
+      }
+      function emptyDoc() {
+        return { title: '', currency: 'USD', region: '', shippingPct: '0', taxPct: '0', contingencyPct: '10', budget: '500', includeOptional: false, exclusions: '', items: [] };
+      }
+
+      // Presets menu
+      $('#presets').html(Object.keys(AR.boms).map(function (slug) {
+        return '<li><a class="dropdown-item" href="#" data-preset="' + esc(slug) + '">' + esc(AR.boms[slug].title) + '</a></li>';
+      }).join('') + '<li><hr class="dropdown-divider"></li><li><span class="dropdown-item-text small text-secondary">More presets arrive with each pilot tutorial.</span></li>');
+
+      // Initial document: ?preset= wins, then saved state, then empty
+      var presetParam = AR.param('preset');
+      if (presetParam && AR.boms[presetParam]) doc = fromPreset(presetParam);
+      else doc = AR.store.get(STORE_KEY, null) || emptyDoc();
+      if (!doc.items.length) doc.items.push(blankItem());
+
+      function save() { AR.store.set(STORE_KEY, doc); }
+
+      function rowHtml(item, i) {
+        function cell(field, cls, ph) {
+          return '<td><input type="text" class="' + (cls || '') + '" data-field="' + field + '" data-i="' + i + '" value="' + esc(item[field]) + '" placeholder="' + (ph || '') + '" aria-label="' + field + ' row ' + (i + 1) + '"></td>';
+        }
+        return '<tr' + (item.optional ? ' class="optional"' : '') + '><td class="text-secondary">' + (i + 1) + '</td>' +
+          cell('description', '', 'Part or specification') + cell('partNumber', '', '—') + cell('qty', 'num-in') + cell('unit') +
+          cell('unitPrice', 'num-in') + cell('currency') + cell('priceDate', '', 'YYYY-MM-DD') + cell('source', '', 'Supplier / URL / note') +
+          '<td class="text-center"><input class="form-check-input" type="checkbox" data-opt="' + i + '"' + (item.optional ? ' checked' : '') + ' aria-label="Optional row ' + (i + 1) + '"></td>' +
+          '<td class="r fw-semibold" data-total="' + i + '">—</td>' +
+          '<td><button class="btn btn-sm btn-link text-secondary p-0" type="button" data-del="' + i + '" title="Remove row" aria-label="Remove row ' + (i + 1) + '"><i class="bi bi-x-lg"></i></button></td></tr>';
+      }
+
+      function renderRows() { $('#rows').html(doc.items.map(rowHtml).join('')); }
+
+      function renderSettings() {
+        $('#bom-title').val(doc.title);
+        $('#currency').val(doc.currency);
+        $('#region').val(doc.region);
+        $('#shippingPct').val(doc.shippingPct);
+        $('#taxPct').val(doc.taxPct);
+        $('#contingencyPct').val(doc.contingencyPct);
+        $('#budget').val(doc.budget);
+        $('#incl-opt').prop('checked', !!doc.includeOptional);
+        $('#budget-cur').text(doc.currency);
+        $('#exclusions').text(doc.exclusions || 'State what is excluded: tools, labour, workshop equipment, field hardening, licences.');
+      }
+
+      function recalc() {
+        var r = AR.bom.calculate({ currency: doc.currency, items: doc.items, shippingPct: doc.shippingPct, taxPct: doc.taxPct,
+          contingencyPct: doc.contingencyPct, budget: doc.budget, includeOptional: doc.includeOptional });
+        var cur = doc.currency;
+        var fmt = function (c) { return AR.bom.format(c, cur); };
+
+        $('#rows input[type=text]').removeClass('is-invalid');
+        r.lines.forEach(function (line, i) {
+          $('[data-total="' + i + '"]').text(line.totalCents === null ? '—' : fmt(line.totalCents));
+          if (line.error) {
+            var field = /Description/.test(line.error) ? 'description' : /Quantity/.test(line.error) ? 'qty' : /price/.test(line.error) ? 'unitPrice' : 'currency';
+            $('[data-field="' + field + '"][data-i="' + i + '"]').addClass('is-invalid').attr('title', line.error);
+          }
+        });
+        ['shippingPct', 'taxPct', 'contingencyPct', 'budget'].forEach(function (f) {
+          $('#' + f).toggleClass('is-invalid', r.errors.some(function (e) { return e.field === f; }));
+        });
+        var rowErrs = r.errors.filter(function (e) { return e.index !== undefined; }).length;
+        $('#row-errors').html(rowErrs ? '<i class="bi bi-exclamation-circle text-danger"></i> ' + rowErrs + ' row(s) need attention and are excluded from totals' : '');
+
+        var undated = doc.items.filter(function (i) { return !i.priceDate; }).length;
+        $('#kpis').html([
+          ['Parts' + (doc.includeOptional ? ' (incl. optional)' : ''), fmt(r.partsCents), ''],
+          ['Shipping', fmt(r.shippingCents), ''],
+          ['Tax', fmt(r.taxCents), ''],
+          ['Contingency', fmt(r.contingencyCents), ''],
+          ['Estimated total', fmt(r.totalCents), r.overBudget ? 'bad' : 'good'],
+          ['Budget band', 'Band ' + r.band, '']
+        ].map(function (k) { return '<div class="col-6 col-md-4 col-xl-2"><div class="kpi ' + k[2] + '"><span>' + k[0] + '</span><b>' + esc(k[1]) + '</b></div></div>'; }).join(''));
+
+        var alerts = '';
+        if (r.overBudget) alerts += '<div class="danger"><p><strong>Over budget by ' + fmt(r.totalCents - r.budgetCents) + '.</strong> Consider alternatives, optional items, or a different budget band. Do not remove safety items (fuses, e-stop) to save cost.</p></div>';
+        else if (r.budgetCents !== null) alerts += '<div class="note"><p>Within budget: ' + fmt(r.budgetCents - r.totalCents) + ' remaining of ' + fmt(r.budgetCents) + '.</p></div>';
+        if (undated) alerts += '<div class="warning"><p><strong>' + undated + ' item(s) have no price date.</strong> Their prices are estimates. Record the date and source before relying on this total.</p></div>';
+        if (r.optionalCents && !doc.includeOptional) alerts += '<div class="info"><p>Optional items worth ' + fmt(r.optionalCents) + ' are not included.</p></div>';
+        $('#budget-alert').html(alerts);
+        save();
+      }
+
+      function full() { renderSettings(); renderRows(); recalc(); }
+
+      /* ---------- Events ---------- */
+      $('#rows').on('input', 'input[type=text]', function () {
+        var i = +$(this).data('i');
+        doc.items[i][$(this).data('field')] = $(this).val();
+        recalc();
+      });
+      $('#rows').on('change', '[data-opt]', function () {
+        var i = +$(this).data('opt');
+        doc.items[i].optional = $(this).is(':checked');
+        $(this).closest('tr').toggleClass('optional', doc.items[i].optional);
+        recalc();
+      });
+      $('#rows').on('click', '[data-del]', function () {
+        doc.items.splice(+$(this).data('del'), 1);
+        if (!doc.items.length) doc.items.push(blankItem());
+        renderRows(); recalc();
+      });
+      $('#add-row').on('click', function () {
+        doc.items.push(blankItem());
+        renderRows(); recalc();
+        $('#rows tr:last [data-field=description]').trigger('focus');
+      });
+      $('#bom-title').on('input', function () { doc.title = $(this).val(); save(); });
+      $('#region').on('input', function () { doc.region = $(this).val(); save(); });
+      $('#shippingPct, #taxPct, #contingencyPct, #budget').on('input', function () { doc[this.id] = $.trim($(this).val()); recalc(); });
+      $('#currency').on('change', function () { doc.currency = $(this).val(); $('#budget-cur').text(doc.currency); recalc(); });
+      $('#incl-opt').on('change', function () { doc.includeOptional = $(this).is(':checked'); recalc(); });
+
+      $('#presets').on('click', '[data-preset]', function (e) {
+        e.preventDefault();
+        if (!confirm('Replace the current BOM with this preset?')) return;
+        doc = fromPreset($(this).data('preset'));
+        full();
+        AR.toast('Preset loaded');
+      });
+      $('#clear').on('click', function () {
+        if (!confirm('Start a new, empty BOM? The current one will be discarded.')) return;
+        doc = emptyDoc(); doc.items.push(blankItem());
+        full();
+      });
+      $('#export-csv').on('click', function () {
+        var csv = AR.bom.toCsv(doc.items);
+        var blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = (doc.title || 'bom').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() + '.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+
+      full();
+    });
+  </script>
+</body>
+</html>

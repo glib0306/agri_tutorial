@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot · AgroRobot Academy</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="robots">
+  <header id="site-header"></header>
+  <main id="content" class="container ar-page"></main>
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data-robots.js"></script>
+  <script src="js/data-images.js"></script>
+  <script src="js/data-template.js"></script>
+  <script src="js/bom.js"></script>
+  <script src="js/data-parts.js"></script>
+  <script src="js/design-engine.js"></script>
+  <script src="js/tutorial-soil-analysis-rover.js"></script>
+  <script src="js/robot-modules.js"></script>
+  <script src="js/data-designs.js"></script>
+  <script src="js/data-builds.js"></script>
+  <script src="js/robot-generator.js"></script>
+  <script src="js/robot-docs.js"></script>
+  <script src="js/robot-sections.js"></script>
+  <script>
+    $(function () {
+      var esc = AR.esc;
+      var r = AR.robotBySlug(AR.param('slug'));
+      var $main = $('#content');
+
+      if (!r) {
+        $main.html('<div class="empty mt-4"><i class="bi bi-question-circle fs-2 d-block mb-2"></i>Robot not found.' +
+          '<div class="mt-3"><a class="btn btn-primary" href="robots.html">Browse all robots</a></div></div>');
+        return;
+      }
+      document.title = r.title + ' · AgroRobot Academy';
+
+      var dept = AR.departmentByKey(r.dept);
+      var tut = AR.tutorials[r.slug];
+      var written = tut ? Object.keys(tut.sections).length : 0;
+      var done = AR.progress.count(r.slug);
+      var pct = Math.round(done / AR.tutorialTemplate.length * 100);
+      var idx = AR.robots.indexOf(r);
+      var prev = AR.robots[idx - 1], next = AR.robots[idx + 1];
+
+      var specs = [
+        ['Department', esc(r.dept + ' · ' + dept.title)],
+        ['Difficulty', '<span class="text-capitalize">' + esc(r.difficulty) + '</span>'],
+        ['Target cost (screening)', esc(AR.targetText(r)) + ' USD · Band ' + esc(r.band) + '<div class="small text-secondary">' + esc(AR.budgetBands[r.band]) + '</div>'],
+        ['Controllers', r.controllers.map(function (c) { return '<span class="pill plain">' + esc(c) + '</span>'; }).join('')],
+        ['Environment', esc(r.environment.join(', '))],
+        ['Target crops / animals', esc(r.crops.join(', '))],
+        ['Validation status', '<span class="pill ' + esc(r.validation) + '">' + esc(AR.validationLabel[r.validation]) + '</span>'],
+        ['Revision', '<code>' + esc(r.revision) + '</code>'],
+        ['Tags', r.tags.map(function (t) { return '<a class="pill plain text-decoration-none" href="robots.html?q=' + encodeURIComponent(t) + '">' + esc(t) + '</a>'; }).join('') || '—']
+      ];
+
+      var hazards = r.hazards.map(function (h) { return '<li class="mb-2">' + esc(AR.hazards[h]) + '</li>'; }).join('');
+
+      var tools = r.tools.map(function (t) {
+        return '<span class="pill plain"><i class="bi bi-box"></i> ' + esc(AR.toolNames[t]) + '</span>';
+      }).join('');
+
+      var sections = AR.tutorialTemplate.map(function (s) {
+        var sec = tut && tut.sections[s.key];
+        var status = !sec ? '<span class="pill plain">Planned</span>' : sec.status === 'na' ? '<span class="pill plain">N/A (pending review)</span>' : '<span class="pill field">Draft</span>';
+        var isDone = AR.progress.isDone(r.slug, s.key);
+        return '<a class="list-group-item list-group-item-action d-flex align-items-center gap-3" href="tutorial.html?robot=' + encodeURIComponent(r.slug) + '&s=' + s.key + '">' +
+          '<span class="num">' + s.key + '</span><span class="flex-grow-1"><span class="fw-semibold">' + esc(s.title) + '</span>' +
+          '<span class="d-block small text-secondary">' + esc(s.required) + '</span></span>' +
+          (isDone ? '<i class="bi bi-check-circle-fill text-success" title="Completed"></i>' : '') + status + '</a>';
+      }).join('');
+
+      $main.html(
+        '<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li>' +
+        '<li class="breadcrumb-item"><a href="robots.html">Robots</a></li>' +
+        '<li class="breadcrumb-item"><a href="robots.html?dept=' + r.dept + '">' + esc(dept.title) + '</a></li>' +
+        '<li class="breadcrumb-item active" aria-current="page">#' + esc(r.no) + '</li></ol></nav>' +
+
+        '<div class="d-flex flex-wrap gap-3 align-items-start mb-4 fade-up">' + '<span class="icon-tile fs-3 ' + (AR.deptTones[r.dept] || '') + '" style="width:64px;height:64px"><i class="bi ' + AR.deptIcons[r.dept] + '"></i></span>' +
+        '<div class="flex-grow-1" style="min-width:260px"><div class="num">Robot #' + esc(r.no) + '</div>' +
+        '<h1 class="mb-2">' + esc(r.title) + '</h1><div class="mb-2">' + AR.badgeHtml(r) + '</div>' +
+        '<p class="lead text-secondary mb-0" style="max-width:760px">' + esc(r.summary) + '</p></div>' +
+        '<div class="d-flex gap-2">' + AR.bookmarkBtnHtml(r.slug, 'btn-md') + '</div></div>' +
+
+        (r.validation === 'concept' ? '<div class="warning"><p><strong>Concept design.</strong> This robot has not been built or tested. ' +
+          'Specifications and costs are planning targets, to be confirmed by a reviewed prototype.</p></div>' : '') +
+
+        '<div class="row g-4">' +
+        '<div class="col-lg-8">' +
+        AR.figureHtml(AR.imageFor('robot:' + r.slug)) +
+        (r.priceNote ? '<div class="info"><p>' + esc(r.priceNote) + '</p></div>' : '') +
+        '<h2 class="h4">Specifications</h2><div class="table-wrap"><table class="spec-table"><tbody>' +
+        specs.map(function (s) { return '<tr><th scope="row">' + s[0] + '</th><td>' + s[1] + '</td></tr>'; }).join('') +
+        '</tbody></table></div>' +
+
+        '<h2 class="h4 mt-4">Tutorial · 22 sections</h2>' +
+        '<p class="text-secondary small">' + (tut ? written + ' of 22 sections drafted (revision ' + esc(tut.revision) + ').' :
+          'This tutorial has not been written yet. The outline below shows what it will cover.') + '</p>' +
+        '<div class="list-group shadow-sm">' + sections + '</div>' +
+        '</div>' +
+
+        '<div class="col-lg-4"><div class="d-flex flex-column gap-3 sticky-lg-top" style="top:84px">' +
+        '<div class="panel"><div class="d-flex justify-content-between small mb-2"><span class="fw-semibold">Your progress</span><span class="text-secondary">' + done + ' / 22</span></div>' +
+        '<div class="progress mb-3" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:' + pct + '%"></div></div>' +
+        '<a class="btn btn-primary w-100" href="tutorial.html?robot=' + encodeURIComponent(r.slug) + '&s=01"><i class="bi bi-play-fill"></i> ' + (done ? 'Continue tutorial' : 'Start tutorial') + '</a>' +
+        (AR.boms && AR.boms[r.slug] ? '<a class="btn btn-light w-100 mt-2" href="bom-calculator.html?preset=' + encodeURIComponent(r.slug) + '"><i class="bi bi-calculator"></i> Open BOM</a>' : '') +
+        '<a class="btn btn-light w-100 mt-2" href="compare.html?r=' + encodeURIComponent(r.slug) + ',' + encodeURIComponent((AR.robots.filter(function (x) { return x.dept === r.dept && x.slug !== r.slug; })[0] || {}).slug || '') + '"><i class="bi bi-layout-three-columns"></i> Compare with similar robots</a>' +
+        '</div>' +
+        '<div class="panel"><h2 class="h6"><i class="bi bi-shield-exclamation text-danger"></i> Safety for this project</h2><ul class="small ps-3 mb-0 text-secondary">' + hazards + '</ul></div>' +
+        '<div class="panel"><h2 class="h6"><i class="bi bi-tools"></i> Engineering tools</h2><div>' + tools + '</div>' +
+        '<p class="small text-secondary mt-2 mb-0">Native files are published only where licences allow. Neutral exports (STEP, STL, DXF, Gerber, PDF) are always provided.</p></div>' +
+        '</div></div></div>' +
+
+        '<div class="nav-buttons d-flex justify-content-between mt-5">' +
+        (prev ? '<a class="btn btn-light" href="robot.html?slug=' + prev.slug + '"><i class="bi bi-arrow-left"></i> ' + esc(prev.title) + '</a>' : '<span></span>') +
+        (next ? '<a class="btn btn-light" href="robot.html?slug=' + next.slug + '">' + esc(next.title) + ' <i class="bi bi-arrow-right"></i></a>' : '') + '</div>'
+      );
+    });
+  </script>
+</body>
+</html>

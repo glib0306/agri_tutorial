@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web playground · AgroRobot Academy</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="practice">
+  <header id="site-header"></header>
+  <main id="content" class="container-fluid px-3 px-lg-4 ar-page">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active">Web playground</li></ol></nav>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+      <div><h1 class="h3 mb-1">Web playground</h1><p class="text-secondary small mb-0">Edit an HTML page (with its CSS and JavaScript) and run it in an isolated frame. The frame has no network access, cannot read this site’s storage and cannot open pop-ups.</p></div>
+      <div class="d-flex flex-wrap gap-2 align-items-end">
+        <div><label class="form-label" for="pg-ex">Start from</label><select class="form-select form-select-sm" id="pg-ex"></select></div>
+        <div><label class="form-label" for="pg-draft">My drafts</label><select class="form-select form-select-sm" id="pg-draft"></select></div>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          <button class="btn btn-sm btn-primary" id="pg-run"><i class="bi bi-play-fill"></i> Run <kbd class="ms-1 bg-transparent text-white-50 p-0">Ctrl+Enter</kbd></button>
+          <button class="btn btn-sm btn-light" id="pg-stop"><i class="bi bi-stop-fill"></i> Stop</button>
+          <button class="btn btn-sm btn-light" id="pg-reset"><i class="bi bi-arrow-counterclockwise"></i> Reset to example</button>
+          <button class="btn btn-sm btn-light" id="pg-save"><i class="bi bi-save"></i> Save draft</button>
+          <button class="btn btn-sm btn-light text-danger" id="pg-del" hidden><i class="bi bi-trash3"></i> Delete draft</button>
+          <button class="btn btn-sm btn-light" id="pg-dl"><i class="bi bi-download"></i> Download .html</button>
+        </div>
+        <label class="visually-hidden" for="pg-src">HTML source</label>
+        <textarea class="form-control play-edit" id="pg-src" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="small text-secondary mt-1" id="pg-state" role="status"></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="side-label ms-0">Result</div>
+        <div id="pg-frame-wrap"></div>
+        <div class="side-label ms-0 mt-3">Console</div>
+        <div class="serial-log" id="pg-console" style="height:160px" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="info small mt-4"><strong>How the sandbox works.</strong> Your page runs in an <code>&lt;iframe sandbox="allow-scripts"&gt;</code> built from <code>srcdoc</code>, so it gets a unique opaque origin: no cookies, no <code>localStorage</code> of this site, no forms, no pop-ups and no top-level navigation. A Content-Security-Policy added in front of your code blocks every network request (<code>fetch</code>, external scripts, images and fonts), so examples must be self-contained. <strong>Stop</strong> removes the frame. A loop that never ends can still freeze this browser tab before you click Stop; if that happens, close the tab.</div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/courses/agriculture.js"></script>
+  <script src="js/courses/arduino.js"></script>
+  <script src="js/courses/bioenergy.js"></script>
+  <script src="js/courses/bluetooth-sensor.js"></script>
+  <script src="js/courses/communication.js"></script>
+  <script src="js/courses/electricity.js"></script>
+  <script src="js/courses/glossary-communication.js"></script>
+  <script src="js/courses/glossary-electronics.js"></script>
+  <script src="js/courses/glossary-engineering.js"></script>
+  <script src="js/courses/glossary-robotics.js"></script>
+  <script src="js/courses/mathematics.js"></script>
+  <script src="js/courses/mechanical.js"></script>
+  <script src="js/courses/projects.js"></script>
+  <script src="js/courses/web.js"></script>
+  <script src="js/learn-core.js"></script>
+  <script src="js/practice-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit tests · AgroRobot Academy</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="">
+  <header id="site-header"></header>
+  <main id="content" class="container ar-page" style="max-width:900px">
+    <h1>Unit tests</h1>
+    <p class="text-secondary">Checks for the BOM maths, data integrity and HTML escaping. Open this page after any change to <code>js/bom.js</code> or the data files.</p>
+    <div id="summary"></div>
+    <div class="list-group shadow-sm" id="results"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data-robots.js"></script>
+  <script src="js/data-images.js"></script>
+  <script src="js/data-template.js"></script>
+  <script src="js/bom.js"></script>
+  <script src="js/data-parts.js"></script>
+  <script src="js/design-engine.js"></script>
+  <script src="js/design-ui.js"></script>
+  <script src="js/tutorial-soil-analysis-rover.js"></script>
+  <script src="js/robot-modules.js"></script>
+  <script src="js/data-designs.js"></script>
+  <script src="js/data-builds.js"></script>
+  <script src="js/robot-generator.js"></script>
+  <script src="js/robot-docs.js"></script>
+  <script src="js/robot-sections.js"></script>
+  <script src="js/tutorial-outline.js"></script>
+  <script src="js/data-explainers.js"></script>
+  <script src="js/data-agri.js"></script>
+  <script src="js/tutorial-learning.js"></script>
+  <script src="js/courses/agriculture.js"></script>
+  <script src="js/courses/arduino.js"></script>
+  <script src="js/courses/bioenergy.js"></script>
+  <script src="js/courses/bluetooth-sensor.js"></script>
+  <script src="js/courses/communication.js"></script>
+  <script src="js/courses/electricity.js"></script>
+  <script src="js/courses/glossary-communication.js"></script>
+  <script src="js/courses/glossary-electronics.js"></script>
+  <script src="js/courses/glossary-engineering.js"></script>
+  <script src="js/courses/glossary-robotics.js"></script>
+  <script src="js/courses/mathematics.js"></script>
+  <script src="js/courses/mechanical.js"></script>
+  <script src="js/courses/projects.js"></script>
+  <script src="js/courses/web.js"></script>
+  <script src="js/learn-core.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/data-biomass.js"></script>
+  <script src="js/data-sensors.js"></script>
+  <script src="js/data-samea.js"></script>
+  <script src="js/site-search.js"></script>
+  <script src="js/robot-compare.js"></script>
+  <script src="js/data-bea.js"></script>
+  <script src="js/bea-engineering.js"></script>
+  <script src="js/data-bea-builds.js"></script>
+  <script src="js/data-aca.js"></script>
+  <script src="js/data-aca-arch.js"></script>
+  <script src="js/data-aca-catalog.js"></script>
+  <script src="js/data-gsa.js"></script>
+  <script src="js/data-gsa-spec.js"></script>
+  <script src="js/data-gsa-projects.js"></script>
+  <script src="js/gsa-engineering.js"></script>
+  <script src="js/data-gsa-builds.js"></script>
+  <script src="js/gsa-lessons.js"></script>
+  <script src="js/data-ics-sad.js"></script>
+  <script src="js/data-ics.js"></script>
+  <script src="js/data-ics-projects.js"></script>
+  <script src="js/ics-engineering.js"></script>
+  <script src="js/data-ics-builds.js"></script>
+  <script src="js/data-sf-srs.js"></script>
+  <script src="js/data-sf.js"></script>
+  <script src="js/data-sf-projects.js"></script>
+  <script src="js/sf-engineering.js"></script>
+  <script src="js/data-sf-builds.js"></script>
+  <script src="js/sf-lessons.js"></script>
+  <script src="js/data-lia-srs.js"></script>
+  <script src="js/data-lia.js"></script>
+  <script src="js/data-lia-projects.js"></script>
+  <script src="js/lia-engineering.js"></script>
+  <script src="js/data-lia-builds.js"></script>
+  <script src="js/data-lia-lessons.js"></script>
+  <script src="js/lia-lessons.js"></script>
+  <script src="js/data-gha-srs.js"></script>
+  <script src="js/data-gha.js"></script>
+  <script src="js/data-gha-projects.js"></script>
+  <script src="js/gha-engineering.js"></script>
+  <script src="js/data-gha-builds.js"></script>
+  <script src="js/data-gha-lessons.js"></script>
+  <script src="js/gha-lessons.js"></script>
+  <script src="js/data-a3pis-srs.js"></script>
+  <script src="js/data-a3pis.js"></script>
+  <script src="js/data-a3pis-projects.js"></script>
+  <script src="js/a3pis-engineering.js"></script>
+  <script src="js/data-a3pis-builds.js"></script>
+  <script src="js/a3pis-lessons.js"></script>
+  <script src="js/data-icaa-srs.js"></script>
+  <script src="js/data-icaa.js"></script>
+  <script src="js/data-icaa-projects.js"></script>
+  <script src="js/icaa-engineering.js"></script>
+  <script src="js/data-icaa-builds.js"></script>
+  <script src="js/icaa-lessons.js"></script>
+  <script src="js/data-apgma-srs.js"></script>
+  <script src="js/data-apgma-c1.js"></script>
+  <script src="js/data-apgma-c2.js"></script>
+  <script src="js/data-apgma-c3.js"></script>
+  <script src="js/data-apgma-c4.js"></script>
+  <script src="js/data-apgma.js"></script>
+  <script src="js/data-apgma-projects.js"></script>
+  <script src="js/apgma-lessons.js"></script>
+  <script src="js/data-arstnr-srs.js"></script>
+  <script src="js/data-arstnr-c1.js"></script>
+  <script src="js/data-arstnr-c2.js"></script>
+  <script src="js/data-arstnr-c3.js"></script>
+  <script src="js/data-arstnr-c4.js"></script>
+  <script src="js/data-arstnr.js"></script>
+  <script src="js/data-arstnr-projects.js"></script>
+  <script src="js/arstnr-lessons.js"></script>
+  <script src="js/arstnr-ui.js"></script>
+  <script src="js/ics-lessons.js"></script>
+  <script src="js/data-aca-plan.js"></script>
+  <script src="js/data-aca-hw.js"></script>
+  <script src="js/aca-engineering.js"></script>
+  <script src="js/data-aca-builds.js"></script>
+  <script src="js/aca-sections.js"></script>
+  <script src="js/tests.js"></script>
+</body>
+</html>

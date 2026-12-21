@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgroRobot Academy: integrated agriculture tutorial, from soil to harvest and the robots that help</title>
+  <meta name="description" content="Offline-first integrated agriculture tutorial: the whole farm cycle in 11 stages, with the robots, sensors, calculators and courses that support each stage.">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main id="content">
+    <section class="ar-hero hero-split">
+      <div class="container">
+        <div class="row g-4 g-xl-5 align-items-center">
+          <div class="col-lg-6">
+            <a class="eyebrow text-decoration-none" href="agriculture.html"><b>Integrated</b> One tutorial for the whole farm, soil to soil</a>
+            <h1>Learn farming as <span class="grad">one connected cycle</span>, and the robots that help at every stage</h1>
+            <p class="lead">Eleven stages take you from the soil to planting, water, crop care, harvest, storage, livestock and back to the soil. Each stage teaches the farming science first. Then it shows the robots, sensors, calculators and courses that do that job.</p>
+            <div class="d-flex flex-wrap gap-2 mb-3" id="hero-cta"></div>
+            <div id="hero-progress" class="hero-progress mb-4"></div>
+            <form class="hero-search" action="search.html" method="get" role="search">
+              <label for="hero-q" class="visually-hidden">Search the site</label>
+              <input id="hero-q" name="q" type="search" placeholder="Search: “irrigation”, “tomato”, “torque”…" autocomplete="off">
+              <button class="btn btn-primary px-4" type="submit"><i class="bi bi-search"></i> Search</button>
+            </form>
+          </div>
+          <div class="col-lg-6">
+            <div class="panel p-2 hero-cycle" id="hero-cycle"></div>
+            <p class="small text-secondary text-center mt-2 mb-0">Click a stage to open it. Residues and manure (stage 10) feed the soil of stage 1.</p>
+          </div>
+        </div>
+        <div class="row row-cols-2 row-cols-md-4 g-3 mt-4" id="stats"></div>
+      </div>
+    </section>
+
+    <div class="container ar-page">
+      <div class="section-head">
+        <div><h2>How every stage works</h2><p>The same three steps, so the engineering always has a farming purpose.</p></div>
+      </div>
+      <div class="row g-3" id="how"></div>
+
+      <div class="section-head">
+        <div><h2>The farm cycle, stage by stage</h2><p>Start at stage 1, or open the stage you work in.</p></div>
+        <a class="btn btn-light" href="agriculture.html">Cycle overview <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3" id="stages"></div>
+
+      <div class="section-head">
+        <div><h2>Go deeper: agricultural machinery engineering</h2><p>The Smart Agricultural Machinery Engineering Academy (SAMEA): 15 departments from tractors to electronics, and the hardware and labs to teach them.</p></div>
+        <a class="btn btn-light" href="machinery.html">Machinery academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="machinery.html"><span class="icon-tile mb-3"><i class="bi bi-grid-3x3-gap"></i></span><h3 class="h6">15 engineering departments</h3><p class="small text-secondary mb-0">Every topic in the SAMEA specification explained, from paddy robots to PLCs, with links to the robots that teach it.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="machinery.html#t-curriculum"><span class="icon-tile sky mb-3"><i class="bi bi-mortarboard"></i></span><h3 class="h6">Engineering curriculum</h3><p class="small text-secondary mb-0">Mechanical, electrical, embedded, AI, navigation and manufacturing topics, plus 13 new engineering calculators.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="machinery.html#t-read"><span class="icon-tile violet mb-3"><i class="bi bi-file-earmark-text"></i></span><h3 class="h6">Read a real specification</h3><p class="small text-secondary mb-0">How an SRS works, its database and API, a traceability table and review notes, using SAMEA as the example.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="hardware.html"><span class="icon-tile amber mb-3"><i class="bi bi-pc-display"></i></span><h3 class="h6">Hardware and laboratories</h3><p class="small text-secondary mb-0">Servers, storage, network, backup and UPS, the six teaching labs and five prototype machines.</p></a></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Go deeper: build the instruments</h2><p>The AgriMaker Academy: 15 agricultural engineering schools and 128 instruments you can build, each with its measurement physics, schematic, printable enclosure, Arduino firmware, Raspberry Pi service and calibration procedure.</p></div>
+        <a class="btn btn-light" href="agrimaker.html">AgriMaker Academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="agrimaker.html#t-schools"><span class="icon-tile mb-3"><i class="bi bi-mortarboard"></i></span><h3 class="h6">15 engineering schools</h3><p class="small text-secondary mb-0">Soil, weather, plant, water, grain, fruit, greenhouse, livestock, geospatial, imaging, laboratory, electronics, IoT, AI and metrology, each with its own course sequence.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="agrimaker.html#t-catalog"><span class="icon-tile amber mb-3"><i class="bi bi-cpu"></i></span><h3 class="h6">128 instruments, 25 sections each</h3><p class="small text-secondary mb-0">From a soil pH meter to a grain moisture analyser: physics, requirements, BOM, wiring, firmware, calibration, testing and what the instrument cannot tell you.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="agrimaker-interfaces.html"><span class="icon-tile sky mb-3"><i class="bi bi-ethernet"></i></span><h3 class="h6">Interfaces that keep data honest</h3><p class="small text-secondary mb-0">GPIO to Modbus and MQTT, and the measurement record that keeps the raw value, the calibration version and the quality status beside every reading.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="agrimaker-hardware.html"><span class="icon-tile violet mb-3"><i class="bi bi-hdd-stack"></i></span><h3 class="h6">Hardware and laboratories</h3><p class="small text-secondary mb-0">Embedded platforms, sensor families, seven laboratories, the hardware gateway, power architecture and twelve safety requirements.</p></a></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Go deeper: keep the harvest</h2><p>The GrainStorage Academy: fifteen courses and 145 lessons on why grain spoils and how to stop it — drying, sealing, cooling, measuring — and seven buildable stores from a 100 kg hermetic drum to a 10-tonne instrumented bin.</p></div>
+        <a class="btn btn-light" href="grainstorage.html">GrainStorage Academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="grainstorage.html#t-curriculum"><span class="icon-tile mb-3"><i class="bi bi-basket"></i></span><h3 class="h6">15 courses, 145 lessons</h3><p class="small text-secondary mb-0">Fundamentals, traditional stores, hermetic storage, metal silos, drying, aeration, quality, pests, smart monitoring, electrical, software, AI, industrial practice and projects.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="grainstorage-projects.html"><span class="icon-tile amber mb-3"><i class="bi bi-hammer"></i></span><h3 class="h6">7 stores you can build</h3><p class="small text-secondary mb-0">Each with geometry, materials, a build sequence that warns you at every step, commissioning tests with pass criteria, and generated enclosure, netlist, firmware and logging files.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="tools.html#calc-gs-emc"><span class="icon-tile sky mb-3"><i class="bi bi-calculator"></i></span><h3 class="h6">18 storage calculators</h3><p class="small text-secondary mb-0">Moisture, water removal, air humidity at grain temperature, silo capacity, wall pressure, airflow, fan power, drying energy, storage life and more.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="grainstorage.html#t-builds"><span class="icon-tile violet mb-3"><i class="bi bi-clipboard-check"></i></span><h3 class="h6">What was actually verified</h3><p class="small text-secondary mb-0">The control cores compiled, the logging services ran and wrote real databases — and the ESP32 firmware was never compiled, because this machine has no Xtensa toolchain. Stated, not hidden.</p></a></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Go deeper: the whole farm as one record</h2><p>The Smart Farm IIMS Academy: ten courses and 81 lessons on an integrated farm information system — the agricultural domain first, then programming, databases and the web, then the crop, livestock, aquaculture, inventory, finance and labour modules, the sensors that feed them, the spatial layer and the models — plus seven builds for a reference farm.</p></div>
+        <a class="btn btn-light" href="smartfarm.html">Smart Farm IIMS Academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="smartfarm.html#t-curriculum"><span class="icon-tile mb-3"><i class="bi bi-house-gear"></i></span><h3 class="h6">10 courses, 81 lessons</h3><p class="small text-secondary mb-0">Every one of the specification’s 46 modules and 687 numbered topics, rendered under the sixteen-section lesson structure the document itself specifies rather than this site’s usual nineteen.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="smartfarm-projects.html"><span class="icon-tile amber mb-3"><i class="bi bi-hammer"></i></span><h3 class="h6">7 builds for one farm</h3><p class="small text-secondary mb-0">Greenhouse climate node, open-field station, irrigation and fertigation controller, long-range gateway, pond monitor, livestock shed node and the farm server — 55 channels and 25 outputs, each build generated from its own channel list.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="tools.html#calc-sf-vpd"><span class="icon-tile sky mb-3"><i class="bi bi-calculator"></i></span><h3 class="h6">22 farm calculators</h3><p class="small text-secondary mb-0">Vapour-pressure deficit at the leaf and in the air, dew point, reference evapotranspiration, the crop water balance, drip run time, available water, fertigation, feed blending and conversion, stocking density, dissolved-oxygen saturation, pipe friction, payback.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="smartfarm.html#t-builds"><span class="icon-tile violet mb-3"><i class="bi bi-clipboard-check"></i></span><h3 class="h6">No farm was instrumented</h3><p class="small text-secondary mb-0">Seven control cores compiled with no warnings, 156 formula checks passed and 11,000 rows written into real SQLite — against firmware never compiled, decks never simulated and no valve ever opened. Both halves listed.</p></a></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Go deeper: every animal as a record</h2><p>The Livestock IIMS Academy: nine courses and 79 lessons on a livestock integrated information management system — animal identity first, because every other record hangs off it, then pedigree and breeding, reproduction, health and welfare, nutrition and production recording, the web and database stack that holds them, and the hardware at the race and in the shed — plus seven builds for a reference holding.</p></div>
+        <a class="btn btn-light" href="livestock.html">Livestock IIMS Academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="livestock.html#t-curriculum"><span class="icon-tile mb-3"><i class="bi bi-piggy-bank"></i></span><h3 class="h6">9 courses, 79 lessons</h3><p class="small text-secondary mb-0">All thirty modules and every one of the specification’s 526 topic titles, under an eighteen-section lesson standard built as the union of the two different structures the document states for itself — each section labelled with the clause it answers.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="livestock-projects.html"><span class="icon-tile amber mb-3"><i class="bi bi-hammer"></i></span><h3 class="h6">7 builds for one holding</h3><p class="small text-secondary mb-0">Identification at the race, a weigh crate, a barn climate node, an intake station, a walkway vision post, a quarantine pen monitor and the farm server — 53 channels and 19 outputs, each build’s ten artefacts generated from its own channel list so none can contradict another.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="tools.html#calc-lia-fcm"><span class="icon-tile sky mb-3"><i class="bi bi-calculator"></i></span><h3 class="h6">50 livestock calculators</h3><p class="small text-secondary mb-0">Fat- and energy-corrected milk, the Wood lactation curve, 305-day yield, dry-matter and water intake, Pearson’s square, feed conversion, girth-to-weight, conception and pregnancy rates, hatchability, hen-day and hen-housed production, inbreeding and relationship coefficients, gestation due dates, the temperature-humidity index and its yield penalty, animal units, cost per litre and payback.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="livestock-projects.html"><span class="icon-tile violet mb-3"><i class="bi bi-clipboard-check"></i></span><h3 class="h6">No animal was measured</h3><p class="small text-secondary mb-0">Of 77 build steps, 49 ran and 28 could not — nine tools are absent from this machine and each absence is listed. Running the services found a real defect that inspection had missed: a column name 28 characters long was being written straight against its type, and five of seven services stored nothing. Reported, not quietly patched.</p></a></div>
+      </div>
+
+
+      <div class="section-head">
+        <div><h2>Go deeper: the house as one controlled climate</h2><p>The Greenhouse IIMS Engineering Academy: nine courses and 51 lessons on a greenhouse integrated information management system — what the plant actually needs, then the structure that must survive the worst hour of the year, the heat balance and vapour pressure deficit, light and screens, water quality and hydraulics, irrigation and fertigation, the root zone, the standing crop, the electrical and control hardware, the software and database stack, and the models and the twin on top — plus seven builds for a reference tunnel and plant room.</p></div>
+        <a class="btn btn-light" href="greenhouse.html">Greenhouse IIMS Academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="greenhouse.html#t-curriculum"><span class="icon-tile mb-3"><i class="bi bi-flower1"></i></span><h3 class="h6">9 courses, 51 lessons</h3><p class="small text-secondary mb-0">All 48 modules and every one of the specification’s 430 numbered lesson titles, under an eighteen-section standard built as the union of the two different lesson structures the document states for itself — each section labelled with the clause it answers, and one of the eighteen left deliberately empty with the reason given.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="greenhouse-projects.html"><span class="icon-tile amber mb-3"><i class="bi bi-hammer"></i></span><h3 class="h6">7 builds for one tunnel</h3><p class="small text-secondary mb-0">The 30 m × 8 m frame itself, a climate node, a weather mast, an irrigation and fertigation controller, a gutter and load monitor, a vision bench and the greenhouse server — 51 channels and 16 outputs, each build’s artefacts generated from its own channel list so none can contradict another. The frame gets no controller, because a frame does not need one.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="tools.html#calc-gha-vpd"><span class="icon-tile sky mb-3"><i class="bi bi-calculator"></i></span><h3 class="h6">88 greenhouse calculators</h3><p class="small text-secondary mb-0">Vapour pressure deficit and dew point from the Buck relation, absolute humidity and humidity deficit, the transmission heat balance, ventilation rate and pad cooling, daily light integral and lamp payback, pipe friction and pump duty, emitter flow and uniformity, leaching fraction and drain conductivity, acid and fertiliser dosing, tunnel cover area, wind uplift and footing size, fieldbus timing and pixel scale — with 183 reference cases computed twice.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="greenhouse-projects.html"><span class="icon-tile violet mb-3"><i class="bi bi-clipboard-check"></i></span><h3 class="h6">No greenhouse was measured</h3><p class="small text-secondary mb-0">Of 84 build steps, 56 ran and 28 could not — nine tools and subjects are absent from this machine and each absence is listed. The netlist-balance check found a real defect: two pins were given nets of their own naming a rail as though it were a component, which KiCad would have objected to. Fixed, regenerated, and recorded rather than quietly patched.</p></a></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Go deeper: making the part on the farm</h2><p>The Agricultural 3D Printing Academy: nine courses and 51 lessons on the Agricultural 3D Printing Intelligence System — the seven process families and why a farm starts with extrusion, the CAD kernel and the feature history, mesh validity and what every exchange format throws away, design for additive manufacturing, the design library and the limits of the AI assistant, six agricultural design studios from irrigation to robotics, the polymers and the moisture that ruins them, slicing and G-code validation, deterministic calculation and simulation, the offline platform, and quality, inventory and recovery — plus seven builds for a reference workshop, not one of which prints anything.</p></div>
+        <a class="btn btn-light" href="printing.html">3D Printing Academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="printing.html#t-curriculum"><span class="icon-tile mb-3"><i class="bi bi-printer"></i></span><h3 class="h6">9 courses, 51 lessons</h3><p class="small text-secondary mb-0">All 24 functional modules and their 397 requirement items, read as 451 topics with 16 formula blocks and 102 questions. The specification is for a system and contains no curriculum at all, so every lesson title, explanation, figure and question was written here — and the nineteen-section standard is this site’s own, which every lesson page says in those words.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="printing-projects.html"><span class="icon-tile amber mb-3"><i class="bi bi-hammer"></i></span><h3 class="h6">7 builds, none of them a printer</h3><p class="small text-secondary mb-0">A filament conditioning box, a chamber monitor, an emitter flow bench, a dimensional inspection station, a workshop warning node, a workshop ledger and an air quality monitor — 45 channels and 17 outputs. Nothing here prints, inspects by camera, talks to a printer or stops a machine, and the list of what is absent is part of the design.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="tools.html#calc-a3p-flow-limit"><span class="icon-tile sky mb-3"><i class="bi bi-calculator"></i></span><h3 class="h6">17 printing calculators</h3><p class="small text-secondary mb-0">Volumetric flow and the speed a hot end allows, filament length and part mass from shell and infill, the staircase cusp on a slope, shrinkage from a measured part, beam stress and Euler buckling, hoop stress in a printed pipe, emitter discharge, orifice flow, pipe head loss, restrained thermal stress, thread pull-out, dew point in a dry box, print time, energy and cost per accepted part — 51 reference cases and 294 expectations, each computed first in Python and re-checked by the test page.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="printing-projects.html"><span class="icon-tile violet mb-3"><i class="bi bi-clipboard-check"></i></span><h3 class="h6">Nothing here printed anything</h3><p class="small text-secondary mb-0">Of 112 recorded verification steps, 70 ran a real tool and passed and 42 could not run because the tool is not installed. Every C++ translation unit compiled at -Wall -Wextra with no warnings, every Python file byte-compiled, and each of the seven services ran its self-test and a two-hour replay against real SQLite — 133 checks, 0 failures, 280 800 rows stored, 12 duplicates refused. No solid was built, no board laid out, no circuit simulated and no part measured.</p></a></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Go deeper: the bus, the radio and the PLC</h2><p>The Industrial Communication and PLC Automation Academy: fifteen schools and 62 lessons on ICAA-SRS-001 v1.1 — what a voltage actually does, sensors and actuators and the panel they live in, serial framing and the check field, RS-485 differential signalling with termination, biasing and grounding done properly, Modbus RTU down to the byte, LoRa chirps and the link budget, LoRaWAN joining and the duty cycle that limits it, the PLC scan cycle, the five IEC 61131-3 languages, PID and motion, industrial Ethernet and OPC UA and MQTT, HMI and SCADA, IIoT and time-series storage, and the electrical, machine and network safety that has to come with all of it — plus seven engineering builds, none of them connected to a machine.</p></div>
+        <a class="btn btn-light" href="industrial.html">Industrial Automation Academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="industrial.html#t-curriculum"><span class="icon-tile mb-3"><i class="bi bi-diagram-3"></i></span><h3 class="h6">15 schools, 62 lessons</h3><p class="small text-secondary mb-0">All 288 numbered topic lines of clause 6, carried into 35 chapters and checked on load to be covered exactly once — no line dropped, none counted twice. Unusually for a specification, this one states its lesson structure once and clearly, as thirteen numbered items in clause 5, so every lesson is rendered under exactly those thirteen headings with the item number beside each; a heading with nothing for a lesson says so rather than disappearing. 2&nbsp;705 minutes, 188 worked applications, 310 laboratory steps and 124 knowledge checks.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="industrial-projects.html"><span class="icon-tile amber mb-3"><i class="bi bi-hammer"></i></span><h3 class="h6">7 builds on a bench that does not exist</h3><p class="small text-secondary mb-0">An RS-485 segment and bias bench, a Modbus frame engine, a LoRa link node, a LoRaWAN uplink scheduler, a PLC scan-cycle engine, a PID loop that drops to a safe state, and a historian with alarms — 33 channels and 14 outputs, each build&rsquo;s panel macro, netlist, simulation deck, control core, firmware, recording service, register map and bill of materials generated from its own channel list so none can contradict another. The scan-cycle engine is a program that behaves like a PLC; it is not one, and it is not offered as one.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="tools.html#calc-icaa-crc16"><span class="icon-tile sky mb-3"><i class="bi bi-calculator"></i></span><h3 class="h6">19 industrial calculators</h3><p class="small text-secondary mb-0">Ohm&rsquo;s law and the divider that loads an input, RC filtering, the 4–20&nbsp;mA loop and its voltage budget, Pt100 lead error and self-heating, serial frame and character time, the Modbus CRC-16 anchored to the specification&rsquo;s own worked example, failsafe biasing, node loading, cable length and the longest stub, transaction time, two registers into one number, LoRa time on air checked against the published 2&nbsp;465.792&nbsp;ms figure, link budget, duty cycle, PLC scan and timer resolution, Ziegler–Nichols gains, and encoder counts — 57 reference cases and 355 expectations, each computed first in Python and re-checked by the test page.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="industrial-projects.html"><span class="icon-tile violet mb-3"><i class="bi bi-clipboard-check"></i></span><h3 class="h6">The cross-check found three real defects</h3><p class="small text-secondary mb-0">The same arithmetic exists three times — in the calculators, in the C++ cores and in the Python services — and comparing them disagreed three times: a Modbus transaction needs two silent intervals and not one, the shortest pulse a scan is sure to see is twice the scan time and not filter plus scan, and an unloaded biased segment was being computed through a stand-in resistor. All three were fixed in the engineering code. Of 124 recorded steps, 75 ran and 49 could not; 14 cores compiled at -Wall -Wextra with no warnings, 215 self-test checks ran with 0 failures, 468&nbsp;000 rows were stored and 14 duplicates refused. No PLC was programmed, no segment wired and no radio ever transmitted.</p></a></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Go deeper: what goes on the crop, and what is in it</h2><p>The Agricultural Pesticide and Growth Promoter Manufacturing Academy: sixteen professional schools and 320 lessons on the chemistry, formulation physics, manufacture, quality, packaging, safety, regulation and commerce of agricultural inputs &mdash; taught as knowledge, with no synthesis route and no formulation recipe for any real product anywhere in it.</p></div>
+        <a class="btn btn-light" href="cropinputs.html">Pesticide and Growth Promoter Academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="cropinputs.html?t=curriculum"><span class="icon-tile mb-3"><i class="bi bi-droplet"></i></span><h3 class="h6">16 schools, 320 lessons</h3><p class="small text-secondary mb-0">One lesson for each of the 320 numbered topic lines in clause 6, in the document&rsquo;s own order, across 80 chapters &mdash; and the site refuses to load if a lesson&rsquo;s topic line is not the one the specification puts in that position. FR-004 names sixteen lesson items, so every lesson is rendered under exactly those sixteen with the item number beside each. 11&nbsp;410 minutes, about 190 hours: 897 formulas, 321 worked examples, 320 tables, 320 figures and 640 knowledge checks.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="cropinputs-projects.html"><span class="icon-tile amber mb-3"><i class="bi bi-hammer"></i></span><h3 class="h6">32 projects, and one needs a laboratory</h3><p class="small text-secondary mb-0">Two per school, each assigned to one of the five categories clause 7.11 defines, because the category decides what a learner may touch. Nineteen are paper &mdash; dossiers, risk assessments, cost models, layouts; nine are demonstrations with food-grade materials; three analyse specimens somebody qualified prepared. Exactly one, the biosafety assessment, needs a real laboratory and a named supervisor, and documented approval is the first of its deliverables rather than a warning at the end. 181 deliverables, 220 method steps, 160 assessment criteria.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="tools.html#calc-apgma-dilution"><span class="icon-tile sky mb-3"><i class="bi bi-calculator"></i></span><h3 class="h6">12 crop input calculators</h3><p class="small text-secondary mb-0">Dilution and tank mixing, active loading across per cent w/w, w/v and g/L with the density handled in the right direction, Stokes settling, HLB blending, sprayer output, residue decline, GHS acute toxicity by the additivity formula, batch mass balance with overage, titration, premix charging, shelf life from a degradation rate, and pond dilution &mdash; 29 reference cases and 171 expected values, each computed in Python first and re-checked by the test page on every run.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="cropinputs.html?t=sources"><span class="icon-tile violet mb-3"><i class="bi bi-journals"></i></span><h3 class="h6">44 lessons say the catalogue has nothing</h3><p class="small text-secondary mb-0">102 references were harvested by DOI and 276 of the 320 lessons cite at least one. The other 44 cite none, and each says in its own references section what the catalogue does not hold for its topic rather than stretching a source that covers something adjacent. Five harvested records are cited by nobody and are listed as such, because attaching one to a lesson written without it would be a false citation &mdash; a worse fault than an uncited bibliography entry. The glossary&rsquo;s 2&nbsp;506 terms are collected from the lessons, so a term cannot be defined here and absent from the teaching.</p></a></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Go deeper: a robot that plants rice</h2><p>The Rice Transplanting Robot Academy: sixteen levels and 307 lessons on the engineering of an autonomous four-wheel machine that transplants rice seedlings into a flooded paddy — the mechanics, the electronics, the firmware, the perception, the navigation, the construction, the testing and a final engineering project — plus seventy practicals. No such machine has been built here, and the academy says so on every page that carries a figure.</p></div>
+        <a class="btn btn-light" href="ricerobot.html">Rice Transplanting Robot Academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="ricerobot.html?t=curriculum"><span class="icon-tile mb-3"><i class="bi bi-robot"></i></span><h3 class="h6">16 levels, 307 lessons</h3><p class="small text-secondary mb-0">One lesson for each numbered topic line in clause 3, in the document&rsquo;s own order, across 86 chapters &mdash; and the site refuses to load if a lesson answers to a topic the specification does not list, or if a topic has no lesson. Clause 5.1 names twenty-three lesson items, so every lesson is rendered under exactly those twenty-three with the item number beside each, and an item with nothing behind it says so rather than being skipped. 11&nbsp;410 minutes, about 190 hours: 1&nbsp;004 formulas, 307 figures, 1&nbsp;192 knowledge checks and 35&nbsp;017 lines of source code across 207 lessons.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="ricerobot-projects.html"><span class="icon-tile amber mb-3"><i class="bi bi-hammer"></i></span><h3 class="h6">70 practicals, none of them hazardous</h3><p class="small text-secondary mb-0">The seventy clause 10 names, across the first thirteen levels. Thirty-three are bench demonstrations at 5&nbsp;V or on a small rover, sixteen are simulations, fourteen are documentation exercises, five are calculations and two analyse a prepared specimen. None needs a qualified supervisor and none involves the 12&nbsp;V motor bus, the 422&nbsp;Wh pack, or a machine heavy enough to injure somebody: 210 deliverables, 280 method steps and 210 assessment criteria, with every lesson and calculator reference checked on every load.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="tools.html#calc-arstnr-ground-pressure"><span class="icon-tile sky mb-3"><i class="bi bi-calculator"></i></span><h3 class="h6">30 rice robot calculators</h3><p class="small text-secondary mb-0">Ground pressure, slope limits, Ackermann angles, stopping distance, drivetrain torque, encoder resolution, traction with buoyancy, pack endurance, stacked centre of gravity, shaft torsion, bearing life, plate deflection, harness drop, stall current, ADC and PWM and timer and UART divisors, PID from an oscillation, log storage, ultrasonic echo, tilt, odometry drift, the four GNSS statistics that differ by 2.4, ground sample distance, ganged calibration, quadrature error budgets, sample counts and inverse-variance fusion &mdash; 57 expected values, each computed before it was written down and rechecked on every load.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="ricerobot-records.html"><span class="icon-tile violet mb-3"><i class="bi bi-clipboard-check"></i></span><h3 class="h6">51 corrections, kept rather than quietly fixed</h3><p class="small text-secondary mb-0">The academy keeps a ledger of its own mistakes, each with the topic it affected, what was claimed, what turned out to be true and what caught it. Eleven of the fifty-one were caught because a number BEHAVED wrongly rather than looked wrong, and every one of those looked entirely reasonable on the page. Where a lesson reached a conclusion its own output then refuted, both are kept. 54 artefacts across the last three levels run three times each to byte-identical output, with their hashes in the build records, and every figure is classified by provenance down to the ones labelled illustrative.</p></a></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Go deeper: one cocoon at a time</h2><p>The Cocoon Sorting Academy: eighteen courses and 134 lessons on an industrial machine that inspects silkworm cocoons and sorts them with a Delta robot — the mechanics, the optics, the transillumination, the models, the decision and the safety reasoning — plus seven subsystem builds.</p></div>
+        <a class="btn btn-light" href="cocoon.html">Cocoon Sorting Academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="cocoon.html#t-curriculum"><span class="icon-tile mb-3"><i class="bi bi-bug"></i></span><h3 class="h6">18 courses, 134 lessons</h3><p class="small text-secondary mb-0">Takt and throughput, feeding and singulation, belt tracking, Delta kinematics worked in closed form, cameras and lighting, transillumination, the models, the decision engine, the record, the controls and safety.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="cocoon-projects.html"><span class="icon-tile amber mb-3"><i class="bi bi-hammer"></i></span><h3 class="h6">7 subsystems you can build</h3><p class="small text-secondary mb-0">Feeder and singulation bench, tracked conveyor, vision station, transillumination head, Delta testbed, vacuum gripper and the sorting cell — each with its channels, wiring, netlist, firmware and recording service.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="tools.html#calc-ics-takt"><span class="icon-tile sky mb-3"><i class="bi bi-calculator"></i></span><h3 class="h6">21 machine calculators</h3><p class="small text-secondary mb-0">Takt and cycle time, belt speed and encoder resolution, Delta inverse and forward kinematics, vacuum force and evacuation, lens and blur and depth of field, transmission, amplifier bandwidth, recall and sample size.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="cocoon.html#t-builds"><span class="icon-tile violet mb-3"><i class="bi bi-clipboard-check"></i></span><h3 class="h6">Nothing here was measured</h3><p class="small text-secondary mb-0">No cocoon has been imaged and no robot has moved. The control cores compiled and the recording services ran; the firmware was never compiled, the decks never simulated, the netlists never imported. All of it listed.</p></a></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Go deeper: electricity from living things</h2><p>The BioEnergy Academy: microbial fuel cells, plant and algal cells, enzymes, and the biogas route that already powers farms. 20 modules and 8 engineering projects with full CAD, PCB, firmware and Raspberry Pi software.</p></div>
+        <a class="btn btn-light" href="bioenergy.html">BioEnergy Academy <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="bioenergy.html"><span class="icon-tile mb-3"><i class="bi bi-lightning-charge"></i></span><h3 class="h6">20 modules, 175 topics</h3><p class="small text-secondary mb-0">From cells and electrochemistry to microbial fuel cells, anaerobic digestion and a professional capstone.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="bioenergy.html#t-projects"><span class="icon-tile amber mb-3"><i class="bi bi-hammer"></i></span><h3 class="h6">8 engineering projects</h3><p class="small text-secondary mb-0">Each with the FreeCAD macro, KiCad netlist, Proteus and ngspice simulation, Arduino firmware and Raspberry Pi logger.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="tools.html#calc-be-mfc"><span class="icon-tile sky mb-3"><i class="bi bi-calculator"></i></span><h3 class="h6">8 new bioenergy calculators</h3><p class="small text-secondary mb-0">Power density, coulombic efficiency, retention time, methane yield to electricity, each with its assumptions.</p></a></div>
+        <div class="col-md-6 col-xl-3"><a class="panel h-100 d-block text-decoration-none text-body lift" href="bioenergy-hardware.html"><span class="icon-tile violet mb-3"><i class="bi bi-pc-display"></i></span><h3 class="h6">Hardware and laboratories</h3><p class="small text-secondary mb-0">Servers, clients, seven laboratory set-ups, instrumentation, safety rules and acceptance tests.</p></a></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Build a robot for your stage</h2><p>Five pilot projects are being completed end to end first. Each robot belongs to a farm stage and has a full 22-section build tutorial.</p></div>
+        <a class="btn btn-light" href="robots.html">All 50 robots <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3" id="pilots"></div>
+
+      <div class="section-head">
+        <div><h2>Learn the science and engineering behind each stage</h2><p>Courses, diagrams, a reference library and working calculators, all offline.</p></div>
+        <a class="btn btn-light" href="learn.html">All courses <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-5 g-3">
+        <div class="col"><a class="panel h-100 d-block text-decoration-none text-body lift" href="learn.html"><span class="icon-tile mb-3"><i class="bi bi-mortarboard"></i></span><h3 class="h6">Courses</h3><p class="small text-secondary mb-0">Soil and water, electricity, Arduino, communication, mechanics, maths, web and bioenergy, with exercises and learning paths.</p></a></div>
+        <div class="col"><a class="panel h-100 d-block text-decoration-none text-body lift" href="explainers.html"><span class="icon-tile violet mb-3"><i class="bi bi-diagram-3"></i></span><h3 class="h6">Illustrated explainers</h3><p class="small text-secondary mb-0">Diagrams of the ideas beginners find hardest: motor drivers, turning, slopes, fuses, encoders, PWM and more.</p></a></div>
+        <div class="col"><a class="panel h-100 d-block text-decoration-none text-body lift" href="reference.html"><span class="icon-tile sky mb-3"><i class="bi bi-book"></i></span><h3 class="h6">Reference library</h3><p class="small text-secondary mb-0">Field sensors, components with dated prices, formula records, a glossary and the standards that apply.</p></a></div>
+        <div class="col"><a class="panel h-100 d-block text-decoration-none text-body lift" href="tools.html"><span class="icon-tile amber mb-3"><i class="bi bi-calculator"></i></span><h3 class="h6">Calculators and lab records</h3><p class="small text-secondary mb-0">Moisture basis, calibration, battery runtime, energy and biogas, with units, ranges and the working shown.</p></a></div>
+        <div class="col"><a class="panel h-100 d-block text-decoration-none text-body lift" href="biomass.html"><span class="icon-tile rose mb-3"><i class="bi bi-recycle"></i></span><h3 class="h6">Biomass factory</h3><p class="small text-secondary mb-0">Where stage 10 leads: turning residues and manure into energy and fertiliser, with process safety.</p></a></div>
+      </div>
+
+      <div class="section-head">
+        <div><h2>Every robot tutorial follows the same 22 sections</h2><p>From the farm problem to the engineering release package, so builds are reproducible.</p></div>
+      </div>
+      <div class="row g-3" id="template-overview"></div>
+
+      <div class="row g-3 mt-4">
+        <div class="col-lg-4"><div class="panel h-100">
+          <span class="icon-tile mb-3"><i class="bi bi-wifi-off"></i></span>
+          <h3 class="h5">Works offline</h3>
+          <p class="text-secondary mb-0">No CDN, no cloud, no account required. Copy the folder to a USB stick and double-click <code>index.html</code>.</p>
+        </div></div>
+        <div class="col-lg-4"><div class="panel h-100">
+          <span class="icon-tile sky mb-3"><i class="bi bi-patch-check"></i></span>
+          <h3 class="h5">Honest about status</h3>
+          <p class="text-secondary mb-0">Every robot is labelled <strong>Concept</strong>, <strong>Prototype Verified</strong> or <strong>Field Validated</strong>. Worked farm examples use stated, illustrative numbers, not field data.</p>
+        </div></div>
+        <div class="col-lg-4"><div class="panel h-100">
+          <span class="icon-tile amber mb-3"><i class="bi bi-calculator"></i></span>
+          <h3 class="h5">Transparent costs</h3>
+          <p class="text-secondary mb-0">Dated BOMs, shipping/tax assumptions and an over-budget warning in the <a href="bom-calculator.html">BOM calculator</a>.</p>
+        </div></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data-robots.js"></script>
+  <script src="js/data-images.js"></script>
+  <script src="js/data-template.js"></script>
+  <script src="js/data-sensors.js"></script>
+  <script src="js/data-explainers.js"></script>
+  <script src="js/data-agri.js"></script>
+  <script src="js/agri-ui.js"></script>
+  <script>
+    $(function () {
+      var robots = AR.robots, stages = AR.agri.stages, esc = AR.esc;
+      function stageUrl(s) { return 'agriculture.html?s=' + s.id; }
+      function robotsFor(s) { return s.dept ? robots.filter(function (r) { return r.dept === s.dept; }) : []; }
+      function stageFor(r) { return AR.agri.forDept(r.dept); }
+
+      /* hero: start or continue, progress, cycle diagram */
+      var nDone = stages.filter(function (s) { return AR.agriDone(s.id); }).length;
+      var nextStage = stages.filter(function (s) { return !AR.agriDone(s.id); })[0] || stages[0];
+      $('#hero-cta').html(
+        '<a class="btn btn-primary btn-lg" href="' + stageUrl(nextStage) + '"><i class="bi bi-play-fill"></i> ' +
+          (nDone ? 'Continue at stage ' + nextStage.n + ': ' + esc(nextStage.short) : 'Start at stage 1: ' + esc(stages[0].short)) + '</a>' +
+        '<a class="btn btn-light btn-lg" href="agriculture.html">See the whole cycle</a>');
+      var pct = Math.round(nDone / stages.length * 100);
+      $('#hero-progress').html(nDone
+        ? '<div class="d-flex justify-content-between small mb-1"><span class="text-secondary">Your progress</span><span class="fw-semibold">' + nDone + '/' + stages.length + ' stages</span></div>' +
+          '<div class="progress" role="progressbar" aria-label="Agriculture tutorial progress" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:' + pct + '%"></div></div>'
+        : '<span class="small text-secondary"><i class="bi bi-info-circle"></i> No account needed. Progress is saved only in this browser.</span>');
+      $('#hero-cycle').html(AR.agriCycleSvg(null));
+
+      var nCovered = robots.filter(function (r) { return stageFor(r); }).length;
+      $('#stats').html([
+        [stages.length, 'farm stages in one cycle'], [stages.length, 'worked farm examples'],
+        [nCovered, 'robots linked to a stage'], [(AR.explainers || []).length, 'illustrated explainers']
+      ].map(function (s) { return '<div class="col"><div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div></div>'; }).join(''));
+
+      /* how a stage works */
+      $('#how').html([
+        ['1', 'bi-flower2', '', 'Learn the farming', 'Why the stage matters, the key ideas, a worked example with the numbers shown, good practice, safety and self-check questions.'],
+        ['2', 'bi-cpu', 'sky', 'Meet the technology', 'The robots, field sensors, calculators and diagrams that belong to the stage, and what each one measures or does.'],
+        ['3', 'bi-tools', 'amber', 'Build and test it', 'Pick a robot and follow its 22-section tutorial: requirements, wiring, BOM, code, CAD, testing and safety.']
+      ].map(function (h) {
+        return '<div class="col-md-4"><div class="panel h-100"><div class="d-flex align-items-center gap-2 mb-2"><span class="icon-tile ' + h[2] + '"><i class="bi ' + h[1] + '"></i></span>' +
+          '<span class="small text-secondary">Step ' + h[0] + '</span></div><h3 class="h6">' + h[3] + '</h3><p class="small text-secondary mb-0">' + h[4] + '</p></div></div>';
+      }).join(''));
+
+      /* stage cards: photo from the stage's robots where one exists */
+      $('#stages').html(stages.map(function (s) {
+        var inStage = robotsFor(s);
+        var img = inStage.map(function (r) { return AR.imageFor('robot:' + r.slug); }).filter(Boolean)[0];
+        var done = AR.agriDone(s.id);
+        return '<div class="col"><div class="ar-card has-img">' +
+          (img ? '<div class="dept-photo"><img src="' + esc(img.src) + '" alt="' + esc(img.alt) + '" loading="lazy"></div>'
+               : '<div class="dept-photo stage-ph" aria-hidden="true"><i class="bi ' + s.icon + '"></i></div>') +
+          '<div class="d-flex align-items-center gap-2"><span class="icon-tile"><i class="bi ' + s.icon + '"></i></span><span class="small text-secondary">Stage ' + s.n + '</span>' +
+          (done ? '<span class="pill plain ms-auto"><i class="bi bi-check2"></i> done</span>' : '') + '</div>' +
+          '<h3><a class="stretched-link" href="' + stageUrl(s) + '">' + esc(s.title) + '</a></h3>' +
+          '<p>' + esc(s.why) + '</p>' +
+          '<div class="meta"><span>' + s.concepts.length + ' key ideas</span><span>' + (inStage.length ? inStage.length + ' robots' : 'Biomass academy') + '</span></div></div></div>';
+      }).join('') +
+        '<div class="col"><div class="ar-card cycle-close"><span class="icon-tile"><i class="bi bi-arrow-repeat"></i></span>' +
+        '<h3><a class="stretched-link" href="' + stageUrl(stages[0]) + '">Back to stage 1: the cycle closes</a></h3>' +
+        '<p>Residues, manure and the season’s data feed next year’s soil decisions. Every pass round the cycle starts from better evidence.</p>' +
+        '<div class="meta"><span>' + stages.length + ' stages</span><span>Start again <i class="bi bi-arrow-right"></i></span></div></div></div>');
+
+      /* pilot robots, each labelled with its stage */
+      $('#pilots').html(robots.filter(function (r) { return r.pilot; }).map(function (r) {
+        var st = stageFor(r), card = AR.robotCardHtml(r);
+        return st ? card.replace('<article class="ar-card', '<article data-stage="' + st.id + '" class="ar-card') : card;
+      }).join(''));
+      $('#pilots [data-stage]').each(function () {
+        var st = AR.agri.byId($(this).attr('data-stage'));
+        $(this).append('<a class="stage-tag" href="' + stageUrl(st) + '"><i class="bi ' + st.icon + '"></i> Stage ' + st.n + ': ' + esc(st.short) + '</a>');
+      });
+
+      var groups = [
+        ['Understand', 'bi-lightbulb', '', ['01', '02', '03', '04', '05']],
+        ['Design', 'bi-rulers', 'sky', ['06', '07', '08', '09', '10', '11', '12', '13']],
+        ['Program', 'bi-code-slash', 'violet', ['14', '15', '16', '17']],
+        ['Build &amp; release', 'bi-tools', 'amber', ['18', '19', '20', '21', '22']]
+      ];
+      $('#template-overview').html(groups.map(function (g) {
+        var items = AR.tutorialTemplate.filter(function (s) { return g[3].indexOf(s.key) !== -1; })
+          .map(function (s) { return '<li><span class="num me-2">' + s.key + '</span>' + esc(s.title) + '</li>'; }).join('');
+        return '<div class="col-md-6 col-xl-3"><div class="panel h-100"><div class="d-flex align-items-center gap-2 mb-2">' +
+          '<span class="icon-tile ' + g[2] + '"><i class="bi ' + g[1] + '"></i></span><h3 class="h6 m-0">' + g[0] + '</h3></div>' +
+          '<ul class="list-unstyled small mb-0 text-secondary">' + items + '</ul></div></div>';
+      }).join(''));
+    });
+  </script>
+</body>
+</html>

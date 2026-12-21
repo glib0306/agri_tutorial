@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference · AgroRobot Academy</title>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="reference">
+  <header id="site-header"></header>
+  <main id="content" class="container ar-page">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active">Reference</li></ol></nav>
+    <h1 class="mb-1">Reference library</h1>
+    <p class="text-secondary">Components with their price source, formula records used in the lessons, the glossary with links back to every lesson that uses a term, and the standards and specifications the content relies on.</p>
+    <ul class="nav nav-pills gap-1 mb-3" role="tablist" id="ref-tabs">
+      <li class="nav-item" role="presentation"><button class="nav-link" data-tab="components" type="button" role="tab"><i class="bi bi-cpu"></i> Components</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-tab="sensors" type="button" role="tab"><i class="bi bi-broadcast"></i> Field sensors</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-tab="formulas" type="button" role="tab"><i class="bi bi-calculator"></i> Formulas</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-tab="glossary" type="button" role="tab"><i class="bi bi-journal-text"></i> Glossary</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-tab="standards" type="button" role="tab"><i class="bi bi-bookmark-check"></i> Standards and sources</button></li>
+    </ul>
+    <div class="row g-2 mb-3"><div class="col-md-6"><label class="visually-hidden" for="rf">Filter</label><input class="form-control" id="rf" type="search" placeholder="Filter this list…" autocomplete="off"></div><div class="col-md-3" id="rf-extra"></div><div class="col-md-3 small text-secondary align-self-center" id="rf-count" role="status"></div></div>
+    <div id="ref-body"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data-parts.js"></script>
+  <script src="js/data-robots.js"></script>
+  <script src="js/data-sensors.js"></script>
+  <script src="js/courses/agriculture.js"></script>
+  <script src="js/courses/arduino.js"></script>
+  <script src="js/courses/bioenergy.js"></script>
+  <script src="js/courses/bluetooth-sensor.js"></script>
+  <script src="js/courses/communication.js"></script>
+  <script src="js/courses/electricity.js"></script>
+  <script src="js/courses/glossary-communication.js"></script>
+  <script src="js/courses/glossary-electronics.js"></script>
+  <script src="js/courses/glossary-engineering.js"></script>
+  <script src="js/courses/glossary-robotics.js"></script>
+  <script src="js/courses/mathematics.js"></script>
+  <script src="js/courses/mechanical.js"></script>
+  <script src="js/courses/projects.js"></script>
+  <script src="js/courses/web.js"></script>
+  <script src="js/data-biomass.js"></script>
+  <script src="js/learn-core.js"></script>
+  <script src="js/reference-ui.js"></script>
+</body>
+</html>
